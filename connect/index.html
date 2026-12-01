@@ -41,7 +41,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/css/styles.css?v=65" />
+  <link rel="stylesheet" href="/css/styles.css?v=67" />
 
   <!-- Structured Data (JSON-LD: ContactPage + BreadcrumbList) -->
   <script type="application/ld+json">
@@ -402,9 +402,25 @@
     </p>
   </footer>
 
+  <!-- Floating Back to Top Button -->
+  <button
+    type="button"
+    class="icon-btn back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    aria-hidden="true"
+    tabindex="-1"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
   <!-- Subtle Copy Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="/js/main.js?v=55"></script>
+  <script type="module" src="/js/main.js?v=56"></script>
 </body>
 </html>

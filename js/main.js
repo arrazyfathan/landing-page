@@ -1107,6 +1107,7 @@ function initIconHoverSounds() {
     '.btn-resume, .btn-strava',
     '.directory-card--link',
     '#profile-photo-toggle',
+    '#back-to-top',
   ];
 
   groups.forEach((selector) => {
@@ -1280,6 +1281,55 @@ function initLensScrollDial() {
   renderTicks(true);
 }
 
+/* 13. Topbar Back-to-Top Control (Appears Once Scrolled Down) */
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  const hero = document.querySelector('.hero');
+  let visible = false;
+  let rafId = 0;
+
+  function getThreshold() {
+    if (hero) {
+      return Math.min(420, Math.max(260, hero.offsetHeight * 0.55));
+    }
+    return 240;
+  }
+
+  function syncVisibility() {
+    rafId = 0;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const shouldShow = maxScroll >= 220 && (window.scrollY || 0) >= getThreshold();
+    if (shouldShow === visible) return;
+
+    visible = shouldShow;
+    btn.classList.toggle('is-visible', visible);
+    btn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    btn.tabIndex = visible ? 0 : -1;
+    if (!visible && document.activeElement === btn) {
+      btn.blur();
+    }
+  }
+
+  function scheduleSync() {
+    if (!rafId) rafId = requestAnimationFrame(syncVisibility);
+  }
+
+  btn.addEventListener('click', () => {
+    playClick();
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  });
+
+  window.addEventListener('scroll', scheduleSync, { passive: true });
+  window.addEventListener('resize', scheduleSync, { passive: true });
+  window.addEventListener('load', scheduleSync, { once: true });
+  syncVisibility();
+}
+
 /* Boot */
 initAnalytics();
 setupScrollReveal();
@@ -1291,3 +1341,4 @@ initHeroScrollShrink();
 initInlineAppPopovers();
 initIconHoverSounds();
 initLensScrollDial();
+initBackToTop();
