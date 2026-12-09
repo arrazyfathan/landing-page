@@ -8,65 +8,65 @@
   },
   {
     "index": 2,
+    "label": "December 400-minute x Runna Challenge",
+    "date": "Dec 2026",
+    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10193/10193-logo-100.png",
+    "shape": "diecut"
+  },
+  {
+    "index": 3,
+    "label": "Wear your best life with Oura",
+    "date": "Dec 2026",
+    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10170/10170-logo-100.png",
+    "shape": "diecut"
+  },
+  {
+    "index": 4,
+    "label": "Get Hydrated & Give Thanks with Nuun",
+    "date": "Dec 2026",
+    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10199/10199-logo-100.png",
+    "shape": "diecut"
+  },
+  {
+    "index": 5,
+    "label": "Baffin Real World Trails",
+    "date": "Dec 2026",
+    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10158/10158-logo-100.png",
+    "shape": "diecut"
+  },
+  {
+    "index": 6,
     "label": "Something Beats Nothing Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-something-beats-nothing-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 3,
+    "index": 7,
     "label": "December Ten Days Active Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-december-ten-days-active-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 4,
+    "index": 8,
     "label": "November Ride 200K Challenge",
     "date": "Nov 2026",
     "image": "/assets/trophies/01-november-ride-200k-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 5,
+    "index": 9,
     "label": "November Ten Days Active Challenge",
     "date": "Nov 2026",
     "image": "/assets/trophies/02-november-ten-days-active-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 6,
+    "index": 10,
     "label": "November 5K Challenge",
     "date": "Nov 2026",
     "image": "/assets/trophies/03-november-5k-challenge.webp",
     "shape": "diecut"
-  },
-  {
-    "index": 7,
-    "label": "November 400-minute x Runna Challenge",
-    "date": "Nov 2026",
-    "image": "/assets/trophies/04-november-400-minute-x-runna-challenge.webp",
-    "shape": "diecut"
-  },
-  {
-    "index": 8,
-    "label": "October Ten Days Active Challenge",
-    "date": "Oct 2026",
-    "image": "/assets/trophies/05-october-ten-days-active-challenge.webp",
-    "shape": "diecut"
-  },
-  {
-    "index": 9,
-    "label": "October Ride 200K Challenge",
-    "date": "Oct 2026",
-    "image": "/assets/trophies/06-october-ride-200k-challenge.webp",
-    "shape": "diecut"
-  },
-  {
-    "index": 10,
-    "label": "The MAAP MIND:SET Challenge",
-    "date": "Oct 2026",
-    "image": "/assets/trophies/07-the-maap-mind-set-challenge.webp",
-    "shape": "square"
   }
 ]
