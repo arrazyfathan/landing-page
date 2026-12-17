@@ -2577,8 +2577,13 @@ html[data-day="sun"] .inline-avatar--cycling {
   animation: wave-flow 0.72s linear infinite;
 }
 
-/* Die-cut / square trophy badge image framing */
+/* Crisp die-cut vinyl sticker framing (static filter so GPU caches once) */
 .trophy-img {
+  --sticker-stroke:
+    drop-shadow(1.25px 0 0 #ffffff)
+    drop-shadow(-1.25px 0 0 #ffffff)
+    drop-shadow(0 1.25px 0 #ffffff)
+    drop-shadow(0 -1.25px 0 #ffffff);
   display: block;
   width: 100%;
   height: 100%;
@@ -2586,22 +2591,29 @@ html[data-day="sun"] .inline-avatar--cycling {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 5px 10px rgba(23, 21, 15, 0.14));
-  transition: filter 220ms var(--ease-out);
+  filter:
+    var(--sticker-stroke)
+    drop-shadow(0 3px 6px rgba(23, 21, 15, 0.16));
 }
 
 html[data-day="sun"] .trophy-img {
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  filter:
+    var(--sticker-stroke)
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
 
 .trophy-img--square {
   border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(23, 21, 15, 0.13), 0 0 0 1px var(--line);
+  box-shadow:
+    0 0 0 1.75px #ffffff,
+    0 3px 8px rgba(23, 21, 15, 0.15);
   filter: none;
 }
 
 html[data-day="sun"] .trophy-img--square {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(244, 239, 228, 0.14);
+  box-shadow:
+    0 0 0 1.75px #ffffff,
+    0 5px 14px rgba(0, 0, 0, 0.48);
   filter: none;
 }
 
@@ -2643,16 +2655,22 @@ html[data-day="sun"] .trophy-img--square {
   height: 78px;
   display: grid;
   place-items: center;
-  transform: rotate(var(--rot, 0deg));
+  transform: rotate(var(--rot, 0deg)) translateZ(0);
   transform-origin: center 75%;
-  transition: transform 380ms var(--spring);
+  backface-visibility: hidden;
+  transition: transform 340ms var(--spring);
   will-change: transform;
+}
+
+.trophy-shelf-item.is-tilting .trophy-shelf-art {
+  transition: transform 45ms linear;
 }
 
 /* Silhouette-masked glossy enamel reflection on hover / focus */
 .trophy-glare {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
   opacity: 0;
@@ -2673,14 +2691,14 @@ html[data-day="sun"] .trophy-img--square {
   mask-image: none;
 }
 
-/* Live pointer-tracking specular catchlight */
+/* Live pointer-tracking specular catchlight (GPU transform only, zero repaint) */
 .trophy-glare::before {
   content: "";
   position: absolute;
-  inset: -25%;
+  inset: -35%;
   background:
     radial-gradient(
-      circle at var(--glare-x, 32%) var(--glare-y, 24%),
+      circle at 50% 45%,
       rgba(255, 255, 255, 0.56) 0%,
       rgba(255, 255, 255, 0.18) 32%,
       transparent 62%
@@ -2694,7 +2712,7 @@ html[data-day="sun"] .trophy-img--square {
       transparent 66%
     );
   transform: translate3d(var(--glare-tx, 0px), var(--glare-ty, 0px), 0);
-  transition: transform 80ms linear;
+  will-change: transform;
 }
 
 /* Crisp metallic sheen sweep across badge on hover entry */
@@ -2717,20 +2735,16 @@ html[data-day="sun"] .trophy-img--square {
   transform: translateY(-7px) scale(1.16) rotate(0deg);
 }
 
-.trophy-shelf-item.is-active .trophy-img:not(.trophy-img--square) {
-  filter: drop-shadow(0 12px 18px rgba(23, 21, 15, 0.22));
-}
-
-html[data-day="sun"] .trophy-shelf-item.is-active .trophy-img:not(.trophy-img--square) {
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.62));
-}
-
 .trophy-shelf-item.is-active .trophy-img--square {
-  box-shadow: 0 12px 20px rgba(23, 21, 15, 0.22), 0 0 0 1px var(--line-strong);
+  box-shadow:
+    0 0 0 1.75px #ffffff,
+    0 12px 20px rgba(23, 21, 15, 0.22);
 }
 
 html[data-day="sun"] .trophy-shelf-item.is-active .trophy-img--square {
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(244, 239, 228, 0.2);
+  box-shadow:
+    0 0 0 1.75px #ffffff,
+    0 12px 24px rgba(0, 0, 0, 0.6);
 }
 
 .trophy-shelf-item.is-active .trophy-glare {

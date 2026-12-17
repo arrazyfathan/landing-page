@@ -1,23 +1,23 @@
 [
   {
     "index": 1,
-    "label": "Longest Ride (42.2 km)",
+    "label": "20K (48:40)",
     "time": "2 days ago",
-    "datetime": "2026-12-12T23:21:23Z",
-    "image": "/assets/trophies/achievement-pr-2.svg"
+    "datetime": "2026-12-15T08:48:40Z",
+    "image": "/assets/trophies/achievement-pr-1.svg"
   },
   {
     "index": 2,
-    "label": "Biggest Climb (140 m)",
+    "label": "10 mile (38:34)",
     "time": "2 days ago",
-    "datetime": "2026-12-12T23:21:23Z",
-    "image": "/assets/trophies/achievement-pr-2.svg"
+    "datetime": "2026-12-15T08:48:40Z",
+    "image": "/assets/trophies/achievement-pr-3.svg"
   },
   {
     "index": 3,
-    "label": "Elevation Gain (391 m)",
+    "label": "10K (22:10)",
     "time": "2 days ago",
-    "datetime": "2026-12-12T23:21:23Z",
-    "image": "/assets/trophies/achievement-pr-2.svg"
+    "datetime": "2026-12-15T08:48:40Z",
+    "image": "/assets/trophies/achievement-pr-3.svg"
   }
 ]

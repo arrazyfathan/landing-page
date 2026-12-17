@@ -230,31 +230,44 @@ function renderShelf(container, trophies, popover, onReveal) {
     btn.appendChild(art);
     btn.appendChild(month);
 
+    let cachedRect = null;
+    let moveRaf = 0;
+    let lastClientX = 0;
+    let lastClientY = 0;
+
     btn.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch') return;
+      cachedRect = btn.getBoundingClientRect();
       playHover(0.92 + (idx % 5) * 0.055);
       popover.show(btn, item, { pin: false });
     });
 
     btn.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' || prefersReducedMotion()) return;
-      const rect = btn.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      art.style.transform = `translateY(-7px) scale(1.16) rotateX(${(-ny * 12).toFixed(1)}deg) rotateY(${(nx * 14).toFixed(1)}deg)`;
-      const gx = (50 - nx * 36).toFixed(1);
-      const gy = (45 - ny * 36).toFixed(1);
-      glare.style.setProperty('--glare-x', `${gx}%`);
-      glare.style.setProperty('--glare-y', `${gy}%`);
-      glare.style.setProperty('--glare-tx', `${(-nx * 14).toFixed(1)}px`);
-      glare.style.setProperty('--glare-ty', `${(-ny * 10).toFixed(1)}px`);
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      if (moveRaf) return;
+      moveRaf = requestAnimationFrame(() => {
+        moveRaf = 0;
+        const rect = cachedRect || btn.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((lastClientX - rect.left) / rect.width - 0.5) * 2));
+        const ny = Math.max(-1, Math.min(1, ((lastClientY - rect.top) / rect.height - 0.5) * 2));
+        btn.classList.add('is-tilting');
+        art.style.transform = `translateY(-7px) scale(1.16) rotateX(${(-ny * 12).toFixed(1)}deg) rotateY(${(nx * 14).toFixed(1)}deg)`;
+        glare.style.setProperty('--glare-tx', `${(-nx * 24).toFixed(1)}px`);
+        glare.style.setProperty('--glare-ty', `${(-ny * 18).toFixed(1)}px`);
+      });
     });
 
     btn.addEventListener('pointerleave', (e) => {
       if (e.pointerType === 'touch') return;
+      if (moveRaf) {
+        cancelAnimationFrame(moveRaf);
+        moveRaf = 0;
+      }
+      cachedRect = null;
+      btn.classList.remove('is-tilting');
       art.style.transform = '';
-      glare.style.removeProperty('--glare-x');
-      glare.style.removeProperty('--glare-y');
       glare.style.removeProperty('--glare-tx');
       glare.style.removeProperty('--glare-ty');
       if (!popover.isPinned(btn)) popover.hide(false);
@@ -355,8 +368,8 @@ export async function initTrophyCase({ onReveal } = {}) {
 
   try {
     const [trophiesRes, achievementsRes] = await Promise.all([
-      fetch('/assets/trophies/trophies.json?v=2026-12-15', { cache: 'no-cache' }),
-      fetch('/assets/trophies/achievements.json?v=2026-12-15', { cache: 'no-cache' }),
+      fetch('/assets/trophies/trophies.json?v=2026-12-17c', { cache: 'no-cache' }),
+      fetch('/assets/trophies/achievements.json?v=2026-12-17', { cache: 'no-cache' }),
     ]);
 
     const trophies = trophiesRes.ok ? await trophiesRes.json() : [];

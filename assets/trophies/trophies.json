@@ -8,65 +8,65 @@
   },
   {
     "index": 2,
-    "label": "December Ride 200K Challenge",
+    "label": "Thorne x Strava Winter Strong Challenge",
     "date": "Dec 2026",
-    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10191/10191-logo-100.png",
+    "image": "/assets/trophies/dec-2026-thorne-winter-strong-challenge.webp",
     "shape": "diecut"
   },
   {
     "index": 3,
-    "label": "December 400-minute x Runna Challenge",
+    "label": "Get Fueled by The Feed",
     "date": "Dec 2026",
-    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10193/10193-logo-100.png",
+    "image": "/assets/trophies/dec-2026-get-fueled-by-the-feed.webp",
     "shape": "diecut"
   },
   {
     "index": 4,
-    "label": "Wear your best life with Oura",
+    "label": "Audible Winter Challenge",
     "date": "Dec 2026",
-    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10170/10170-logo-100.png",
+    "image": "/assets/trophies/dec-2026-audible-winter-challenge.webp",
     "shape": "diecut"
   },
   {
     "index": 5,
-    "label": "Get Hydrated & Give Thanks with Nuun",
+    "label": "Apple Watch Heart Health Challenge",
     "date": "Dec 2026",
-    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10199/10199-logo-100.png",
+    "image": "/assets/trophies/dec-2026-apple-watch-heart-health-challenge.webp",
     "shape": "diecut"
   },
   {
     "index": 6,
-    "label": "Baffin Real World Trails",
+    "label": "December Ride 200K Challenge",
     "date": "Dec 2026",
-    "image": "https://dgalywyr863hv.cloudfront.net/challenges/10158/10158-logo-100.png",
+    "image": "/assets/trophies/dec-2026-december-ride-200k-challenge.webp",
     "shape": "diecut"
   },
   {
     "index": 7,
-    "label": "Something Beats Nothing Challenge",
+    "label": "December 400-minute x Runna Challenge",
     "date": "Dec 2026",
-    "image": "/assets/trophies/dec-2026-something-beats-nothing-challenge.webp",
+    "image": "/assets/trophies/dec-2026-december-400-minute-x-runna-challenge.webp",
     "shape": "diecut"
   },
   {
     "index": 8,
-    "label": "December Ten Days Active Challenge",
+    "label": "Wear your best life with Oura",
     "date": "Dec 2026",
-    "image": "/assets/trophies/dec-2026-december-ten-days-active-challenge.webp",
+    "image": "/assets/trophies/dec-2026-wear-your-best-life-with-oura.webp",
     "shape": "diecut"
   },
   {
     "index": 9,
-    "label": "November Ride 200K Challenge",
-    "date": "Nov 2026",
-    "image": "/assets/trophies/01-november-ride-200k-challenge.webp",
+    "label": "Get Hydrated & Give Thanks with Nuun",
+    "date": "Dec 2026",
+    "image": "/assets/trophies/dec-2026-get-hydrated-give-thanks-with-nuun.webp",
     "shape": "diecut"
   },
   {
     "index": 10,
-    "label": "November Ten Days Active Challenge",
-    "date": "Nov 2026",
-    "image": "/assets/trophies/02-november-ten-days-active-challenge.webp",
+    "label": "Baffin Real World Trails",
+    "date": "Dec 2026",
+    "image": "/assets/trophies/dec-2026-baffin-real-world-trails.webp",
     "shape": "diecut"
   }
 ]
