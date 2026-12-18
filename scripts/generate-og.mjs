@@ -203,6 +203,25 @@ const CARDS = [
       'assets/icons/cycling/strava.svg',
     ],
   },
+  {
+    id: 'year-in-sport',
+    file: 'og-year-in-sport.png',
+    avatar: 'assets/avatars/cycling.png',
+    eyebrow: 'Strava 2026 Collector Pack',
+    line1: 'Year in Sport',
+    line2: '2026',
+    subtitle: '3,554 km \u00b7 214 active days \u00b7 Top 7% ride distance',
+    urlLabel: 'arrazyfathan.com/cycling/year-in-sport',
+    accentKey: 'accentCycling',
+    icons: [
+      'assets/year-in-sport/stickers/02-top-7.svg',
+      'assets/year-in-sport/stickers/06-longest-ride.svg',
+      'assets/year-in-sport/stickers/04-days-active.svg',
+      'assets/year-in-sport/stickers/12-lifetime-totals.svg',
+      'assets/year-in-sport/stickers/11-the-archivist.svg',
+      'assets/year-in-sport/stickers/05-hours-active.svg',
+    ],
+  },
 ];
 
 function parseArgs(argv) {
@@ -251,7 +270,11 @@ function findChrome() {
 
 function toDataUri(relPath) {
   const buf = readFileSync(join(ROOT, relPath));
-  const mime = relPath.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+  const mime = relPath.endsWith('.svg')
+    ? 'image/svg+xml'
+    : relPath.endsWith('.webp')
+      ? 'image/webp'
+      : 'image/png';
   return `data:${mime};base64,${buf.toString('base64')}`;
 }
 
@@ -557,6 +580,7 @@ function updateHtmlMetaTags(mat) {
   const targets = [
     { file: 'index.html', image: 'og-image.png' },
     { file: 'cycling/index.html', image: 'og-cycling.png' },
+    { file: 'cycling/year-in-sport/index.html', image: 'og-year-in-sport.png' },
     { file: 'connect/index.html', image: 'og-connect.png' },
   ];
 

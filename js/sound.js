@@ -383,3 +383,363 @@ export function playFocusLock() {
     { gesture: false }
   );
 }
+
+let tearNoiseBuf = null;
+let lastTearAt = 0;
+
+function getTearNoiseBuffer(audio) {
+  if (tearNoiseBuf && tearNoiseBuf.sampleRate === audio.sampleRate) {
+    return tearNoiseBuf;
+  }
+  const len = Math.max(1, Math.floor(audio.sampleRate * 0.22));
+  const buf = audio.createBuffer(1, len, audio.sampleRate);
+  const data = buf.getChannelData(0);
+  // Textured foil/paper perforation crackle
+  let last = 0;
+  for (let i = 0; i < len; i++) {
+    const white = Math.random() * 2 - 1;
+    const grit = (i % 19 < 3) ? 1.35 : 0.72;
+    last = last * 0.28 + white * 0.72;
+    data[i] = Math.max(-1, Math.min(1, last * grit));
+  }
+  tearNoiseBuf = buf;
+  return buf;
+}
+
+/** Tactile foil pouch tear crackle (progress 0..1; >= 1 triggers full rip burst) */
+export function playTear(progress = 1) {
+  if (!enabled) return;
+  const isFullRip = progress >= 0.98;
+  const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  if (!isFullRip && nowMs - lastTearAt < 42) return;
+
+  withAudio((audio) => {
+    lastTearAt = nowMs;
+    const now = audio.currentTime;
+    const dur = isFullRip ? 0.19 : 0.038;
+
+    const src = audio.createBufferSource();
+    src.buffer = getTearNoiseBuffer(audio);
+
+    const hp = audio.createBiquadFilter();
+    hp.type = 'bandpass';
+    const baseFreq = isFullRip ? 2400 : 1850 + Math.min(1, Math.max(0, progress)) * 1400;
+    hp.frequency.setValueAtTime(baseFreq, now);
+    hp.frequency.exponentialRampToValueAtTime(isFullRip ? 4600 : baseFreq * 1.25, now + dur);
+    hp.Q.setValueAtTime(isFullRip ? 1.15 : 2.1, now);
+
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(isFullRip ? 0.14 : 0.065, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    src.connect(hp);
+    hp.connect(gain);
+    gain.connect(audio.destination);
+
+    src.start(now, isFullRip ? 0 : Math.random() * 0.08, dur + 0.01);
+  });
+}
+
+/** Vinyl sticker peel lift when picking up or dragging a sticker */
+export function playPeel() {
+  withAudio((audio) => {
+    const now = audio.currentTime;
+
+    const src = audio.createBufferSource();
+    src.buffer = getTearNoiseBuffer(audio);
+
+    const filter = audio.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(3400, now + 0.075);
+    filter.Q.setValueAtTime(2.8, now);
+
+    const nGain = audio.createGain();
+    nGain.gain.setValueAtTime(0.001, now);
+    nGain.gain.linearRampToValueAtTime(0.055, now + 0.018);
+    nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+
+    src.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(audio.destination);
+    src.start(now, 0.02, 0.09);
+
+    const osc = audio.createOscillator();
+    const oGain = audio.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(580, now + 0.055);
+    oGain.gain.setValueAtTime(0.038, now);
+    oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+
+    osc.connect(oGain);
+    oGain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + 0.07);
+  });
+}
+
+/** Soft tactile mat thump when placing a dragged sticker down */
+export function playStick() {
+  withAudio((audio) => {
+    const now = audio.currentTime;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(260, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.048);
+
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  });
+}
+
+/** Crisp collector card flip / swipe snap */
+export function playCardFlip() {
+  withAudio((audio) => {
+    const now = audio.currentTime;
+    const src = audio.createBufferSource();
+    src.buffer = getFocusNoiseBuffer(audio);
+
+    const filter = audio.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(2200, now);
+    filter.frequency.exponentialRampToValueAtTime(3900, now + 0.014);
+    filter.Q.setValueAtTime(1.8, now);
+
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(audio.destination);
+    src.start(now);
+    src.stop(now + 0.015);
+
+    const osc = audio.createOscillator();
+    const oGain = audio.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(480, now + 0.008);
+    osc.frequency.exponentialRampToValueAtTime(310, now + 0.045);
+    oGain.gain.setValueAtTime(0.045, now + 0.008);
+    oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+    osc.connect(oGain);
+    oGain.connect(audio.destination);
+    osc.start(now + 0.008);
+    osc.stop(now + 0.055);
+  });
+}
+
+/* ==========================================================================
+   Physical Craft-Desk Sticker Pack SFX Suite (Year in Sport 2026)
+   ========================================================================== */
+let whiteNoiseBuf = null;
+
+function getWhiteNoiseBuffer(audio) {
+  if (whiteNoiseBuf && whiteNoiseBuf.sampleRate === audio.sampleRate) {
+    return whiteNoiseBuf;
+  }
+  const len = Math.floor(audio.sampleRate * 2);
+  const buf = audio.createBuffer(1, len, audio.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  whiteNoiseBuf = buf;
+  return buf;
+}
+
+function rand(a, b) {
+  return a + Math.random() * (b - a);
+}
+
+function playGrain(audio, { type = 'bandpass', f = 2000, q = 1, vol = 0.1, dur = 0.02, at = 0 } = {}) {
+  const t = audio.currentTime + at;
+  const src = audio.createBufferSource();
+  src.buffer = getWhiteNoiseBuffer(audio);
+
+  const filter = audio.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.setValueAtTime(f, t);
+  filter.Q.setValueAtTime(q, t);
+
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(Math.max(0.0001, vol), t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+  src.connect(filter);
+  filter.connect(gain);
+  gain.connect(audio.destination);
+
+  src.start(t, Math.random() * 1.5, dur + 0.02);
+  src.stop(t + dur + 0.02);
+}
+
+function playBlip(audio, { f0, f1, dur = 0.08, vol = 0.15, type = 'sine', at = 0 } = {}) {
+  const t = audio.currentTime + at;
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, t);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(10, f1), t + dur);
+
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.005);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+/** Single crisp cellophane crackle */
+export function sfxCrackle(vol = 1, at = 0) {
+  withAudio((audio) => {
+    playGrain(audio, {
+      type: 'highpass',
+      f: rand(2800, 7000),
+      q: 0.7,
+      vol: rand(0.04, 0.12) * vol,
+      dur: rand(0.008, 0.028),
+      at,
+    });
+  }, { gesture: false });
+}
+
+/** Clustered cellophane crinkle burst (hover tab/bag, grab pouch, repack) */
+export function sfxCrinkle(n = 4) {
+  withAudio((audio) => {
+    for (let i = 0; i < n; i++) {
+      playGrain(audio, {
+        type: 'highpass',
+        f: rand(2800, 7000),
+        q: 0.7,
+        vol: rand(0.04, 0.12) * 0.6,
+        dur: rand(0.008, 0.028),
+        at: i * 0.035 + rand(0, 0.03),
+      });
+    }
+  }, { gesture: false });
+}
+
+/** Sticky vinyl peel zip (pitch rises 650Hz -> 2150Hz with peel progress p: 0..1) */
+export function sfxZip(p = 0) {
+  const prog = Math.max(0, Math.min(1, p));
+  withAudio((audio) => {
+    playGrain(audio, {
+      type: 'bandpass',
+      f: 650 + prog * 1500 + rand(0, 180),
+      q: 6,
+      vol: 0.1,
+      dur: 0.02,
+    });
+  });
+}
+
+/** Crisp suction pop when a peeled sticker releases off the cutting mat */
+export function sfxPop() {
+  withAudio((audio) => {
+    playBlip(audio, { f0: 300, f1: 780, dur: 0.07, vol: 0.17, type: 'sine' });
+    playGrain(audio, { type: 'highpass', f: 5000, q: 1, vol: 0.03, dur: 0.012 });
+  });
+}
+
+/** Warm tactile matte vinyl slap-down / snap-back thump */
+export function sfxSlap(pitch = 1, vol = 1) {
+  withAudio((audio) => {
+    playBlip(audio, { f0: 520 * pitch, f1: 150 * pitch, dur: 0.1, vol: 0.2 * vol, type: 'sine' });
+    playBlip(audio, { f0: 1250 * pitch, f1: 800 * pitch, dur: 0.03, vol: 0.045 * vol, type: 'triangle' });
+    playGrain(audio, { type: 'lowpass', f: 900, q: 0.5, vol: 0.13 * vol, dur: 0.045 });
+  });
+}
+
+/** Single perforation zipper tooth tick while dragging TEAR tab */
+export function sfxTick() {
+  withAudio((audio) => {
+    playGrain(audio, { type: 'bandpass', f: rand(1500, 2100), q: 4, vol: 0.2, dur: 0.03 });
+    playBlip(audio, { f0: 820, f1: 420, dur: 0.028, vol: 0.05, type: 'triangle' });
+  });
+}
+
+/** Accelerating 20-grain cellophane & cardboard tear rip burst */
+export function sfxRip(dur = 0.28) {
+  withAudio((audio) => {
+    for (let i = 0; i < 20; i++) {
+      const k = i / 20;
+      playGrain(audio, {
+        type: 'highpass',
+        f: rand(2800, 7000),
+        q: 0.7,
+        vol: rand(0.04, 0.12) * (0.7 + k),
+        dur: rand(0.008, 0.028),
+        at: Math.pow(k, 0.7) * dur,
+      });
+    }
+    playGrain(audio, { type: 'bandpass', f: 2400, q: 0.5, vol: 0.1, dur: dur * 0.9, at: dur * 0.2 });
+  });
+}
+
+/** Sealed pouch rattle when stickers knock against the cellophane walls */
+export function sfxRattle(v = 0.5) {
+  const vel = Math.max(0, Math.min(1, v));
+  withAudio((audio) => {
+    playGrain(audio, { type: 'lowpass', f: 1500, q: 0.7, vol: 0.05 + 0.11 * vel, dur: 0.035 });
+    playGrain(audio, {
+      type: 'highpass',
+      f: rand(2800, 7000),
+      q: 0.7,
+      vol: rand(0.04, 0.12) * (0.35 + vel * 0.5),
+      dur: rand(0.008, 0.028),
+    });
+  });
+}
+
+const PATTER_SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+
+/** Ascending G4 major pentatonic landing chime as each sticker spills onto the mat */
+export function sfxPatter(i = 0, n = 15, small = false) {
+  withAudio((audio) => {
+    const idx = Math.min(10, Math.round((i / Math.max(1, n - 1)) * 10));
+    const step = PATTER_SCALE[idx];
+    const f = 392 * Math.pow(2, step / 12);
+    const v = small ? 0.6 : 1;
+    playGrain(audio, { type: 'lowpass', f: small ? 1100 : 750, q: 0.5, vol: 0.075 * v, dur: 0.04 });
+    playBlip(audio, { f0: f * 1.02, f1: f, dur: 0.16, vol: 0.05 * v, type: 'sine' });
+    playBlip(audio, { f0: f * 2, f1: f * 2, dur: 0.07, vol: 0.012 * v, type: 'triangle' });
+  }, { gesture: false });
+}
+
+/** Upward lift whoosh when picking up a sticker onto its collector card */
+export function sfxLift() {
+  withAudio((audio) => {
+    playBlip(audio, { f0: 240, f1: 540, dur: 0.13, vol: 0.1, type: 'sine' });
+    playGrain(audio, {
+      type: 'highpass',
+      f: rand(2800, 7000),
+      q: 0.7,
+      vol: rand(0.04, 0.12) * 0.5,
+      dur: rand(0.008, 0.028),
+      at: 0.02,
+    });
+  });
+}
+
+/** Sparkling holographic foil light-sweep chime */
+export function sfxShine() {
+  withAudio((audio) => {
+    playBlip(audio, { f0: 1568, f1: 2093, dur: 0.2, vol: 0.03, type: 'sine' });
+    playBlip(audio, { f0: 2349, f1: 3136, dur: 0.26, vol: 0.022, type: 'sine', at: 0.09 });
+  }, { gesture: false });
+}

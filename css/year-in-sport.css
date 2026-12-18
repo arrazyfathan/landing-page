@@ -1,0 +1,2317 @@
+/* ==========================================================================
+   Year in Sport 2026 — Tactile Craft-Desk Sticker Pack
+   Faithful to apps.muhraufan.com craft physics, zero-glow die-cut vinyl,
+   2D fold-peel hover, cellophane pouch tear, FLIP-to-card & 9 Mat palettes.
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Core ink & accents */
+  --ink: #17150f;
+  --yellow: #ffc629;
+  --red: #ff4b2b;
+  --strava: #fc4c02;
+  --blue: #2f6bff;
+  --green: #3ddc84;
+  --pink: #ff9ec0;
+  --cream: #fbf7ec;
+
+  /* Holographic foil gradient & real euro-slot hole mask */
+  --FOIL: linear-gradient(
+    115deg,
+    #ff7ad9 0%,
+    #ffd166 18%,
+    #7cf5b0 36%,
+    #6fc8ff 54%,
+    #b695ff 72%,
+    #ff7ad9 90%,
+    #ffd166 100%
+  );
+  --HOLE: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 19.5'%3E%3Cpath d='M7 8.5h12.2a9 9 0 0 1 17.6 0H49a5.5 5.5 0 0 1 0 11H7a5.5 5.5 0 0 1 0-11Z' fill='%23000'/%3E%3C/svg%3E");
+
+  /* Default Mat: Classic Green */
+  --bg: #095848;
+  --line: #d9f2e1;
+  --fg: #ffffff;
+  --fg-soft: rgba(255, 255, 255, 0.78);
+  --film: rgba(255, 255, 255, 0.13);
+  --shade: rgba(0, 25, 15, 0.50);
+  --scrim: rgba(7, 50, 40, 0.88);
+  --mat-swatch: #095848;
+
+  /* Typography */
+  --display: 'Gabarito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --script: 'Caveat', cursive;
+}
+
+/* 9 Cutting Mat Palettes (synced with landing-page) */
+html[data-mat="black"] {
+  --bg: #121315;
+  --line: #d8d8d4;
+  --fg: #f5f5f2;
+  --fg-soft: rgba(245, 245, 242, 0.74);
+  --shade: rgba(0, 0, 0, 0.68);
+  --scrim: rgba(10, 11, 13, 0.88);
+  --mat-swatch: #121315;
+}
+
+html[data-mat="gray"] {
+  --bg: #5a5a5a;
+  --line: #f2f2f2;
+  --fg: #ffffff;
+  --fg-soft: rgba(255, 255, 255, 0.80);
+  --shade: rgba(10, 10, 10, 0.48);
+  --scrim: rgba(42, 42, 42, 0.88);
+  --mat-swatch: #5a5a5a;
+}
+
+html[data-mat="maroon"] {
+  --bg: #4a0404;
+  --line: #ffd9d9;
+  --fg: #fff4f4;
+  --fg-soft: rgba(255, 244, 244, 0.78);
+  --shade: rgba(16, 0, 0, 0.60);
+  --scrim: rgba(46, 3, 3, 0.88);
+  --mat-swatch: #4a0404;
+}
+
+html[data-mat="blue"] {
+  --bg: #002f9e;
+  --line: #dcebff;
+  --fg: #f5f9ff;
+  --fg-soft: rgba(245, 249, 255, 0.80);
+  --shade: rgba(0, 12, 48, 0.56);
+  --scrim: rgba(0, 26, 92, 0.88);
+  --mat-swatch: #002f9e;
+}
+
+html[data-mat="orange"] {
+  --bg: #ff3f0a;
+  --line: #1a0b04;
+  --fg: #17150f;
+  --fg-soft: rgba(23, 21, 15, 0.80);
+  --film: rgba(255, 255, 255, 0.16);
+  --shade: rgba(92, 12, 0, 0.44);
+  --scrim: rgba(132, 26, 0, 0.86);
+  --mat-swatch: #ff3f0a;
+}
+
+html[data-mat="pink"] {
+  --bg: #ad4679;
+  --line: #fff0f8;
+  --fg: #ffffff;
+  --fg-soft: rgba(255, 255, 255, 0.82);
+  --shade: rgba(58, 8, 34, 0.48);
+  --scrim: rgba(88, 22, 56, 0.88);
+  --mat-swatch: #ca6395;
+}
+
+html[data-mat="sand"] {
+  --bg: #d8ccb6;
+  --line: #231b12;
+  --fg: #1d1710;
+  --fg-soft: rgba(29, 23, 16, 0.76);
+  --film: rgba(255, 255, 255, 0.22);
+  --shade: rgba(62, 46, 24, 0.30);
+  --scrim: rgba(74, 62, 46, 0.84);
+  --mat-swatch: #d6c9b2;
+}
+
+html[data-mat="espresso"] {
+  --bg: #362117;
+  --line: #ffebd6;
+  --fg: #fdf6ee;
+  --fg-soft: rgba(253, 246, 238, 0.78);
+  --shade: rgba(12, 4, 0, 0.62);
+  --scrim: rgba(34, 18, 11, 0.88);
+  --mat-swatch: #3a241a;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+/* ==========================================================================
+   Stage, Cutting Mat Lighting & Paper Grain
+   ========================================================================== */
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  transition: background-color 320ms ease;
+}
+
+/* Exact desk lamp highlight & vignette from pack.css */
+#stage::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(110% 85% at 20% 10%, rgba(255, 255, 255, 0.12), transparent 58%),
+    radial-gradient(140% 120% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.26));
+}
+
+/* Full-screen fine film grain (exact soft-light feTurbulence) */
+#stage::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+#mat {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--line);
+}
+
+/* ==========================================================================
+   Physical Cellophane Pouch & Cardboard Hang-Header (#rig)
+   ========================================================================== */
+#rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--px, 50vw) var(--py, 48vh);
+  transform:
+    perspective(1100px)
+    rotateX(calc(var(--rx, 0) * 1deg))
+    rotateY(calc(var(--ry, 0) * 1deg))
+    rotate(calc(var(--rt, 0) * 1deg));
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#stage.packed #rig {
+  z-index: 5;
+}
+
+/* Remove transform & z-index in opened state so #rig creates NO stacking context trapping .sticker.is-focus! */
+#stage.opened #rig {
+  transform: none;
+  z-index: auto;
+  transition: none;
+}
+
+#rig.tracking {
+  transition: transform 0.08s linear;
+}
+
+#stage.packed #rig.sway {
+  animation: sway 5.5s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { rotate: -0.9deg; }
+  50%      { rotate: 1.1deg; }
+}
+
+.pk {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  margin-left: calc(var(--pw) * -0.5);
+  margin-top: calc(var(--ph) * -0.5);
+  transform: rotate(var(--pr, -5deg)) scale(var(--pk-s, 1));
+  pointer-events: none;
+}
+
+/* Split Pouch Shadow */
+.pk-shadow {
+  z-index: 1;
+}
+
+.pk-shadow .sh-top,
+.pk-shadow .sh-bag {
+  position: absolute;
+  inset: 0;
+  transform: translate(10px, 22px);
+  opacity: 0.8;
+}
+
+.pk-shadow .sh-top b {
+  display: block;
+  position: absolute;
+  left: -2.2%;
+  right: -2.2%;
+  top: 0;
+  height: var(--hh);
+  border-radius: 14px;
+  background: var(--shade);
+  filter: blur(22px);
+}
+
+.pk-shadow .sh-bag {
+  clip-path: var(--below);
+}
+
+.pk-shadow .sh-bag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--shade);
+  filter: blur(22px);
+}
+
+/* Cellophane Back Film */
+.pk-back {
+  z-index: 2;
+  clip-path: var(--below);
+}
+
+.pk-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--film);
+}
+
+/* Cellophane Front Film + Specular Gloss + Heat-Seal Crimp */
+.pk-front {
+  z-index: 40;
+  clip-path: var(--below);
+}
+
+.pk-front .film {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(
+      104deg,
+      transparent calc(var(--gx, 40%) - 18%),
+      rgba(255, 255, 255, 0.34) calc(var(--gx, 40%) - 4%),
+      rgba(255, 255, 255, 0.08) calc(var(--gx, 40%) + 6%),
+      transparent calc(var(--gx, 40%) + 18%)
+    ),
+    linear-gradient(
+      104deg,
+      transparent calc(var(--gx, 40%) + 20%),
+      rgba(255, 255, 255, 0.16) calc(var(--gx, 40%) + 29%),
+      transparent calc(var(--gx, 40%) + 40%)
+    ),
+    linear-gradient(76deg, transparent 48%, rgba(255, 255, 255, 0.14) 50%, transparent 52%),
+    linear-gradient(118deg, transparent 62%, rgba(255, 255, 255, 0.10) 63.5%, transparent 65%),
+    linear-gradient(98deg, transparent 20%, rgba(255, 255, 255, 0.12) 21.5%, transparent 23%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.50),
+    inset 7px 0 10px -7px rgba(255, 255, 255, 0.75),
+    inset -7px 0 10px -7px rgba(255, 255, 255, 0.55);
+}
+
+.pk-front .bag-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--hh) - 4px);
+  height: calc(var(--ty0) - var(--hh) + 22px);
+  pointer-events: none;
+  background:
+    /* Cardboard lip contact shadow falling softly onto the clear plastic */
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.34) 0px,
+      rgba(0, 0, 0, 0.14) 5px,
+      rgba(255, 255, 255, 0.22) 7px,
+      transparent 16px
+    );
+  transition: opacity 0.22s ease;
+}
+
+/* Faint glistening horizontal micro-perforation score line aligned with TEAR -> tab */
+.pk-front .bag-seam::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--ty0) - var(--hh) + 3.5px);
+  height: 1.5px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.62) 0 4px,
+    transparent 4px 8px
+  );
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+  transition: opacity 0.2s ease;
+}
+
+#stage.opened .pk-front .bag-seam {
+  opacity: 0;
+}
+
+.pk-front .seal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.2%;
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0 1px, transparent 1px 4px),
+    rgba(255, 255, 255, 0.12);
+}
+
+/* Hover lift on empty torn bag in bottom-right corner */
+.bag-up .pk-back,
+.bag-up .pk-front,
+.bag-up .pk-shadow .sh-bag {
+  translate: -5px -12px;
+}
+
+.pk-back,
+.pk-front {
+  transition: translate 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Cardboard Header + Tear Seam (.pk-top) */
+.pk-top {
+  z-index: 41;
+  left: var(--tpx, var(--px));
+  top: var(--tpy, var(--py));
+  transform: rotate(var(--tpr, var(--pr, -5deg))) scale(var(--tps, 1));
+  transition: translate 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.top-up .pk-top {
+  translate: 2px 6px;
+}
+
+.top-front,
+.top-backwrap,
+.top-back,
+.top-shape {
+  position: absolute;
+  inset: 0;
+}
+
+.top-front,
+.top-backwrap {
+  transform-origin: 0 0;
+}
+
+.top-shape {
+  clip-path: var(--above);
+}
+
+/* Torn cellophane remnant stapled underneath the cardboard header (hidden while sealed, exposed as you rip) */
+.top-film {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--hh) - 5px);
+  height: calc(var(--ty0) - var(--hh) + 20px);
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.26) 0px,
+      rgba(255, 255, 255, 0.24) 6px,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(255, 255, 255, 0.40);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.top-film-rear {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+#stage.tearing .top-film,
+#stage.opened .top-film {
+  opacity: 1;
+}
+
+.top-backwrap {
+  display: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.34));
+}
+
+.cardwrap {
+  position: absolute;
+  top: 0;
+  left: -2.2%;
+  right: -2.2%;
+  height: var(--hh);
+  font-size: calc(var(--pw) / 34);
+  filter: drop-shadow(0 0.16em 0.2em rgba(0, 0, 0, 0.34));
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 1.25em 1.5em 0;
+  border-radius: 1em 1em 0.28em 0.28em;
+  background: linear-gradient(180deg, #ffd655 0, #ffc629 14%);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 0.13em var(--ink),
+    inset 0 0.14em 0 rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  /* Real transparent euro-slot cutout via mask-composite */
+  -webkit-mask: linear-gradient(#000, #000), var(--HOLE) 50% 0.85em / 5.4em 1.85em no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000), var(--HOLE) 50% 0.85em / 5.4em 1.85em no-repeat;
+  mask-composite: exclude;
+}
+
+/* Halftone dot print across cardboard header */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #f0a400 0 31%, transparent 33%) 0 0 / 0.66em 0.66em;
+  -webkit-mask: linear-gradient(155deg, transparent 22%, #000 95%);
+  mask: linear-gradient(155deg, transparent 22%, #000 95%);
+}
+
+/* Rear Cardboard Face (visible while folding back during tear) */
+.card.rear {
+  background: #e9e3d6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.card.rear::before {
+  display: none;
+}
+
+.rear-note {
+  font-family: var(--script);
+  font-size: 2.3em;
+  font-weight: 700;
+  color: #4a453b;
+  transform: scaleX(-1) rotate(-2deg);
+}
+
+/* Silver Staples */
+.staple {
+  position: absolute;
+  bottom: 0.72em;
+  width: 2.4em;
+  height: 0.32em;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #f3f3f3, #b5b5b5);
+  box-shadow: 0 0 0 0.08em rgba(23, 21, 15, 0.55), 0 0.12em 0.12em rgba(0, 0, 0, 0.25);
+  z-index: 4;
+}
+
+.staple.l { left: 2.6em; }
+.staple.r { right: 2.6em; }
+
+.staple-back {
+  position: absolute;
+  bottom: 0.85em;
+  width: 0.7em;
+  height: 0.26em;
+  border-radius: 2px;
+  background: #a9a9a9;
+  box-shadow: 1.3em 0 0 #a9a9a9;
+}
+
+.staple-back.l { left: 2.8em; }
+.staple-back.r { right: 4.1em; }
+
+.card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.15em;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.no-pill {
+  padding: 0.25em 0.85em;
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: 0.88em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--FOIL) 0% 50% / 320% 100%;
+  animation: foil 5s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 0 0.11em var(--ink),
+    inset 0 0.12em 0 rgba(255, 255, 255, 0.7);
+}
+
+.card-mid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  margin-top: 0.35em;
+}
+
+.pack-title {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pack-title svg {
+  display: block;
+  height: 8.8em;
+  width: auto;
+  max-width: 100%;
+  transform: rotate(-1.5deg) translate(-0.2em, -0.35em);
+  filter: drop-shadow(0 0.14em 0.16em rgba(23, 21, 15, 0.22));
+  pointer-events: none;
+}
+
+.burst {
+  position: relative;
+  width: 7.4em;
+  height: 7.4em;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(7deg) translateY(-0.35em);
+}
+
+.burst-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0.18em 0 var(--ink));
+}
+
+.burst-txt {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  line-height: 0.92;
+}
+
+.burst-txt strong {
+  font-family: var(--display);
+  font-size: 2.85em;
+  font-weight: 900;
+}
+
+.burst-txt em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.92em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.35em;
+  background: var(--ink);
+  color: #fbf7ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  padding: 0 6.2em;
+  z-index: 3;
+}
+
+.band .bars {
+  width: 4.6em;
+  height: 1.3em;
+  background: repeating-linear-gradient(
+    to right,
+    #fbf7ec 0 0.18em,
+    transparent 0.18em 0.34em,
+    #fbf7ec 0.34em 0.44em,
+    transparent 0.44em 0.68em,
+    #fbf7ec 0.68em 0.92em,
+    transparent 0.92em 1.1em
+  );
+  flex: 0 0 auto;
+}
+
+.band-copy {
+  font-family: var(--text);
+  font-size: 0.96em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Protruding Red-Orange Tear Pull Tab */
+.tab {
+  position: absolute;
+  z-index: 6;
+  left: calc(var(--pw) * -0.14);
+  top: calc(var(--ty0) - var(--pw) * 0.047);
+  height: calc(var(--pw) * 0.094);
+  padding: 0 calc(var(--pw) * 0.036);
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px 6px 6px 99px;
+  background: var(--red);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: calc(var(--pw) * 0.032);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 3px 5px rgba(0, 0, 0, 0.30);
+  transform-origin: right center;
+}
+
+#stage.packed .tab {
+  animation: tug 2.6s cubic-bezier(0.3, 1.6, 0.5, 1) infinite 1.2s;
+}
+
+#stage.opened .tab {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tab-rear {
+  animation: none !important;
+  background: #e23e21;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#bag-shake {
+  position: absolute;
+  z-index: 55;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  margin-left: calc(var(--pw) * -0.5);
+  margin-top: calc(var(--ph) * -0.5);
+  transform: rotate(var(--pr, -5deg));
+  cursor: grab;
+  touch-action: none;
+}
+
+#bag-shake:active {
+  cursor: grabbing;
+}
+
+#stage.opened #bag-shake {
+  display: none;
+}
+
+@keyframes tug {
+  0%, 64%, 100% { transform: translate(0, 0) rotate(0deg); }
+  78%           { transform: translate(7px, -2px) rotate(4deg); }
+  88%           { transform: translate(-2px, 0) rotate(-1deg); }
+}
+
+/* Hit targets for Tear & Reseal */
+#hit,
+#repack,
+#repack-top {
+  position: absolute;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+#hit {
+  z-index: 60;
+  left: calc(var(--px) - var(--pw) * 0.67);
+  top: calc(var(--py) - var(--ph) * 0.5 + var(--ty0) - var(--pw) * 0.11);
+  width: calc(var(--pw) * 0.42);
+  height: calc(var(--pw) * 0.22);
+  cursor: grab;
+  touch-action: none;
+}
+
+#hit:active {
+  cursor: grabbing;
+}
+
+#stage.opened #hit {
+  display: none;
+}
+
+#repack {
+  display: none;
+  z-index: 48;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  margin-left: calc(var(--pw) * -0.5);
+  margin-top: calc(var(--ph) * -0.5);
+  transform: rotate(var(--pr, 14deg)) scale(var(--pk-s, 0.74));
+  clip-path: var(--below);
+}
+
+#repack-top {
+  display: none;
+  z-index: 49;
+  left: var(--tpx, var(--px));
+  top: var(--tpy, var(--py));
+  width: var(--pw);
+  height: var(--hh);
+  margin-left: calc(var(--pw) * -0.5);
+  margin-top: calc(var(--ph) * -0.5);
+  transform: rotate(var(--tpr, -3deg)) scale(var(--tps, 1));
+}
+
+#stage.opened #repack,
+#stage.opened #repack-top {
+  display: block;
+}
+
+#stage.focusing #repack,
+#stage.focusing #repack-top {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Zero-Glow Die-Cut Vinyl Stickers (.sticker & .mini) + 2D Fold-Peel Back
+   ========================================================================== */
+#stage .sticker,
+#stage .mini {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin-left: calc(var(--s) * -0.5);
+  margin-top: calc(var(--s) * -0.5);
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: rotate(var(--t, 0deg)) scale(var(--k, 1));
+  filter: drop-shadow(0 calc(var(--s) * 0.02) calc(var(--s) * 0.025) rgba(23, 21, 15, 0.28));
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+    filter 0.3s ease,
+    opacity 0.35s ease;
+  will-change: transform;
+  touch-action: none;
+}
+
+#stage .sticker {
+  cursor: pointer;
+}
+
+#stage.opened .sticker {
+  cursor: grab;
+}
+
+#stage.packed .sticker,
+#stage.packed .mini {
+  pointer-events: none;
+}
+
+#stage .mini {
+  filter: drop-shadow(0 calc(var(--s) * 0.03) calc(var(--s) * 0.04) rgba(23, 21, 15, 0.25));
+  cursor: grab;
+}
+
+/* Exact Hover Scale (apps.muhraufan.com pack.css) */
+@media (hover: hover) and (pointer: fine) {
+  #stage.opened .sticker:not(.is-focus):not(.lifted):not(.peel):hover {
+    --k: 1.05;
+  }
+  #stage.opened .mini:not(.lifted):not(.peel):hover {
+    --k: 1.12;
+  }
+  #stage.opened .mini.word:not(.lifted):not(.peel):hover {
+    --k: 1.05;
+  }
+}
+
+/* Active Peel, Press & Drag Lifted States */
+#stage .pressed {
+  --k: 0.97 !important;
+  transition: transform 0.16s ease-out, filter 0.16s !important;
+}
+
+#stage .peel {
+  --k: 1 !important;
+  transition: filter 0.2s !important;
+}
+
+#stage .sticker.lifted,
+#stage .mini.lifted {
+  cursor: grabbing;
+  --k: 1.12 !important;
+  transition: none !important;
+  filter: drop-shadow(0 calc(var(--s) * 0.12) calc(var(--s) * 0.10) rgba(23, 21, 15, 0.30)) !important;
+}
+
+/* Playful Nudge Bounce when tapping a mini/word sticker */
+.nudge {
+  animation: nudge 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes nudge {
+  0%   { transform: rotate(var(--t, 0deg)) scale(1); }
+  35%  { transform: rotate(calc(var(--t, 0deg) - 7deg)) scale(1.1); }
+  70%  { transform: rotate(calc(var(--t, 0deg) + 4deg)) scale(1.04); }
+  100% { transform: rotate(var(--t, 0deg)) scale(var(--k, 1)); }
+}
+
+/* Slap landing bounce on spill-out & unfocus */
+.slap {
+  animation: slap 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes slap {
+  0%   { transform: rotate(var(--t, 0deg)) scale(1.12); }
+  45%  { transform: rotate(var(--t, 0deg)) scale(0.94); }
+  100% { transform: rotate(var(--t, 0deg)) scale(var(--k, 1)); }
+}
+
+/* Inner Sticker Tiltbox & Face */
+.tiltbox,
+.face,
+.backwrap,
+.back,
+.bk {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.tiltbox {
+  transform:
+    perspective(900px)
+    rotateX(calc(var(--tx, 0) * 1deg))
+    rotateY(calc(var(--ty, 0) * 1deg));
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sticker.track .tiltbox {
+  transition: transform 0.08s linear;
+}
+
+/* Square Vinyl Sticker: Crisp Solid #fff Padding + #17150F Ink Ring (ZERO glow) */
+.sticker .face {
+  padding: calc(var(--s) * 0.065);
+  background: #ffffff;
+  border-radius: 28%;
+}
+
+.sticker .pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 23%;
+  overflow: hidden;
+  box-shadow: 0 0 0 max(1.25px, calc(var(--s) * 0.011)) var(--ink);
+}
+
+.sticker .pic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: translate 0.08s linear;
+}
+
+.sticker.is-focus .pic svg {
+  translate: calc(var(--ty, 0) * -0.18px) calc(var(--tx, 0) * 0.18px);
+}
+
+/* Static Vinyl Gloss Specular on Square Stickers */
+.sticker .face::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--s) * 0.065);
+  border-radius: 23%;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 35% at 26% 14%, rgba(255, 255, 255, 0.50), transparent 70%),
+    linear-gradient(128deg, rgba(255, 255, 255, 0.24) 0 22%, transparent 34%);
+}
+
+/* Free-Shape Cutout Stickers: Solid White Vinyl Contour Lives Inside the SVG */
+.sticker.free .face {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.sticker.free .face::after {
+  display: none;
+}
+
+.sticker.free .pic {
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.sticker.free .pic svg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  overflow: visible;
+}
+
+/* Mini & Word Stickers */
+.mini .tiltbox svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Optional Corner Die-Cut Status Badge (Rare / Bonus) */
+.sticker .badge {
+  position: absolute;
+  top: -4%;
+  right: -10%;
+  z-index: 6;
+  padding: 0.2em 0.62em;
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: calc(var(--s) * 0.095);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--yellow);
+  transform: rotate(12deg);
+  box-shadow:
+    0 0 0 1.25px var(--ink),
+    0 0 0 calc(1.25px + 0.22em) #ffffff;
+  pointer-events: none;
+}
+
+.sticker .badge.rare {
+  background: var(--pink);
+}
+
+.sticker .badge.gold {
+  background: var(--yellow);
+}
+
+/* 2D Mathematical Fold-Peel Underside (.backwrap / .back / .bk / .curl) */
+.backwrap {
+  display: none;
+  pointer-events: none;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.42));
+}
+
+.sticker:not(.free) .bk {
+  border-radius: 28%;
+  overflow: hidden;
+  background: #f3efe6;
+  --cw: calc(var(--s) * 0.42);
+}
+
+.sticker.free .bk,
+.mini .bk {
+  background: transparent;
+  overflow: hidden;
+  -webkit-mask-image: var(--shape, none);
+  mask-image: var(--shape, none);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.sticker.free .bk {
+  inset: -4%;
+}
+
+.sticker.free .bk svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mini .bk svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Crease Shadow Gradient Along Exact Fold Line */
+.curl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cw, 60px);
+  height: 4000px;
+  margin: -2000px 0 0 calc(var(--cw, 60px) * -1);
+  transform-origin: 100% 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.14) 62%,
+    rgba(0, 0, 0, 0.04) 88%,
+    rgba(255, 255, 255, 0.50)
+  );
+}
+
+.card > .curl {
+  --cw: 90px;
+  display: none;
+  z-index: 8;
+}
+
+/* ==========================================================================
+   5-Layer Holographic Foil / Glare / Glint Sweep (Active on Focused Sticker)
+   ========================================================================== */
+.sticker .foil,
+.sticker .holo,
+.sticker .sheen,
+.sticker .glare,
+.sticker .glint {
+  position: absolute;
+  inset: 0;
+  border-radius: 28%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sticker.free .foil,
+.sticker.free .holo,
+.sticker.free .sheen,
+.sticker.free .glare,
+.sticker.free .glint {
+  inset: -4%;
+  border-radius: 0;
+  -webkit-mask-image: var(--shape);
+  mask-image: var(--shape);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Always-on Holographic Prism Foil on RARE stickers (rest drift + cursor-reactive hover) */
+@keyframes holo-drift {
+  0%   { background-position: 0% 20%; }
+  50%  { background-position: 100% 80%; }
+  100% { background-position: 0% 20%; }
+}
+
+.sticker[data-rarity="rare"] .foil {
+  background: var(--FOIL);
+  background-size: 260% 260%;
+  background-position: var(--mx, 25%) var(--my, 25%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.26 + var(--ho, 0) * 0.34);
+  animation: holo-drift 6.5s ease-in-out infinite;
+}
+
+.sticker[data-rarity="rare"] .holo {
+  background:
+    repeating-linear-gradient(
+      128deg,
+      rgba(255, 63, 210, 0.55) 0%,
+      rgba(255, 209, 102, 0.55) 14%,
+      rgba(61, 220, 132, 0.55) 28%,
+      rgba(56, 189, 248, 0.55) 42%,
+      rgba(168, 85, 247, 0.55) 56%,
+      rgba(255, 63, 210, 0.55) 70%
+    );
+  background-size: 280% 280%;
+  background-position: var(--my, 30%) var(--mx, 70%);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.45 + var(--ho, 0) * 0.42);
+  animation: holo-drift 5.2s ease-in-out infinite reverse;
+}
+
+.sticker[data-rarity="rare"] .sheen {
+  background:
+    linear-gradient(
+      114deg,
+      transparent 22%,
+      rgba(255, 148, 224, 0.65) 38%,
+      rgba(255, 255, 255, 0.80) 48%,
+      rgba(116, 232, 255, 0.65) 58%,
+      rgba(255, 232, 128, 0.55) 68%,
+      transparent 80%
+    );
+  background-size: 300% 300%;
+  background-position: var(--mx, 20%) var(--my, 20%);
+  mix-blend-mode: screen;
+  opacity: calc(0.24 + var(--ho, 0) * 0.44);
+  animation: holo-drift 7.5s ease-in-out infinite;
+}
+
+.sticker[data-rarity="rare"] .glare {
+  background: radial-gradient(
+    circle calc(var(--s) * 0.48) at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.55),
+    rgba(216, 180, 254, 0.22) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: overlay;
+  opacity: calc(var(--ho, 0) * 0.85);
+}
+
+/* Pause idle drift while actively tracking cursor on hover or focus so prism locks to pointer */
+.sticker[data-rarity="rare"]:hover .foil,
+.sticker[data-rarity="rare"]:hover .holo,
+.sticker[data-rarity="rare"]:hover .sheen,
+.sticker[data-rarity="rare"].is-focus .foil,
+.sticker[data-rarity="rare"].is-focus .holo,
+.sticker[data-rarity="rare"].is-focus .sheen,
+.sticker[data-rarity="holo"]:hover .sheen,
+.sticker[data-rarity="gold"]:hover .sheen {
+  animation: none;
+}
+
+/* Rainbow holographic border glint on the Rare corner badge itself */
+.sticker[data-rarity="rare"] .badge.rare {
+  background: var(--FOIL) 0% 50% / 300% 100%;
+  animation: foil 4.5s ease-in-out infinite alternate;
+}
+
+.sticker.free[data-rarity="rare"] .badge.rare {
+  top: 4%;
+  right: -2%;
+}
+
+/* Tailored Iridescent Sheen on Top 7% Ribbon (holo) & Metallic Gold Shimmer on Lifetime Shield (gold) */
+.sticker[data-rarity="holo"] .sheen {
+  background: linear-gradient(
+    118deg,
+    transparent 26%,
+    rgba(255, 160, 230, 0.50) 42%,
+    rgba(130, 230, 255, 0.52) 52%,
+    rgba(255, 238, 140, 0.48) 62%,
+    transparent 76%
+  );
+  background-size: 280% 280%;
+  background-position: var(--mx, 30%) var(--my, 30%);
+  mix-blend-mode: screen;
+  opacity: calc(0.18 + var(--ho, 0) * 0.40);
+  animation: holo-drift 7s ease-in-out infinite;
+}
+
+.sticker[data-rarity="gold"] .sheen {
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 250, 210, 0.72) 44%,
+    rgba(255, 215, 64, 0.45) 54%,
+    transparent 74%
+  );
+  background-size: 260% 260%;
+  background-position: var(--mx, 30%) var(--my, 30%);
+  mix-blend-mode: screen;
+  opacity: calc(0.24 + var(--ho, 0) * 0.42);
+  animation: holo-drift 5.5s ease-in-out infinite;
+}
+
+.sticker.is-focus {
+  z-index: 5010 !important;
+  cursor: pointer;
+  filter: drop-shadow(
+    calc(var(--ty, 0) * -1.4px)
+    calc(26px + var(--tx, 0) * 1.4px)
+    26px
+    rgba(0, 0, 0, 0.38)
+  );
+}
+
+.sticker.is-focus .foil {
+  background: var(--FOIL);
+  background-size: 260% 260%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: multiply;
+  opacity: calc((0.22 + var(--ho, 0) * 0.42) * var(--rv, 1));
+}
+
+.sticker.is-focus .holo {
+  background: linear-gradient(
+    -58deg,
+    #ff3fd2 0%,
+    #ffcf1f 20%,
+    #2fe6a0 40%,
+    #2aa8ff 60%,
+    #8a5bff 80%,
+    #ff3fd2 100%
+  );
+  background-size: 240% 240%;
+  background-position: var(--my, 50%) var(--mx, 50%);
+  mix-blend-mode: soft-light;
+  opacity: calc((0.12 + var(--ho, 0) * 0.45) * var(--rv, 1));
+}
+
+.sticker.is-focus .sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 160, 220, 0.55) 42%,
+    rgba(130, 230, 255, 0.55) 52%,
+    rgba(255, 240, 140, 0.55) 62%,
+    transparent 74%
+  );
+  background-size: 300% 300%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: screen;
+  opacity: calc(var(--ho, 0) * 0.55 * var(--rv, 1));
+}
+
+.sticker.is-focus .glare {
+  background: radial-gradient(
+    circle calc(var(--s) * 0.38) at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.36),
+    transparent 70%
+  );
+  opacity: calc(var(--ho, 0) * 0.55);
+}
+
+.sticker.is-focus .glint {
+  background: linear-gradient(
+    115deg,
+    transparent calc(var(--rv, 0) * 150% - 41%),
+    rgba(255, 255, 255, 0.85) calc(var(--rv, 0) * 150% - 25%),
+    transparent calc(var(--rv, 0) * 150% - 12%)
+  );
+  opacity: var(--fl, 0);
+}
+
+/* Focusing state fades non-focused stickers slightly */
+#stage.focusing .sticker:not(.is-focus),
+#stage.focusing .mini {
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+#stage.focusing .hint {
+  opacity: 0 !important;
+}
+
+/* ==========================================================================
+   Scrim & 2-Panel Perforated Detail Card (#scrim / #info / .tagwrap / .tag)
+   ========================================================================== */
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#stage.focusing #scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#info {
+  position: fixed;
+  inset: 0;
+  z-index: 5005;
+  pointer-events: none;
+}
+
+#info[hidden] {
+  display: none;
+}
+
+.tagwrap {
+  position: absolute;
+  left: var(--card-x, 50%);
+  top: var(--card-y, 50%);
+  width: var(--card-w, 820px);
+  height: var(--card-h, 456px);
+  pointer-events: auto;
+  transform-origin: calc(var(--slot, 410px) / 2) 50%;
+  opacity: 0;
+  rotate: -5deg;
+  scale: 0.9;
+  transform:
+    perspective(1400px)
+    rotateX(calc(var(--kx, 0) * 1deg))
+    rotateY(calc(var(--ky, 0) * 1deg));
+  filter:
+    drop-shadow(0 6px 0 color-mix(in srgb, var(--ac, #fc4c02) 82%, #17150f))
+    drop-shadow(0 2px 0 #17150f)
+    drop-shadow(0 26px 30px rgba(0, 0, 0, 0.34));
+  transition:
+    opacity 0.18s ease,
+    rotate 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    scale 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.14s linear;
+}
+
+#info.on .tagwrap {
+  opacity: 1;
+  rotate: 1.2deg;
+  scale: 1;
+  transition:
+    opacity 0.15s ease,
+    rotate 0.42s cubic-bezier(0.23, 1, 0.32, 1),
+    scale 0.42s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.14s linear;
+}
+
+.tagwrap.hit {
+  animation: hit 0.26s ease-out;
+}
+
+@keyframes hit {
+  35% {
+    scale: 0.985;
+    translate: 0 4px;
+  }
+}
+
+.tag {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--slot, 410px) minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  overflow: hidden;
+
+  /* Circular top & bottom perforation notches at the vertical seam */
+  --nick: 11px;
+  --m1: radial-gradient(circle var(--nick) at var(--slot, 410px) 0, transparent 97%, #000);
+  --m2: radial-gradient(circle var(--nick) at var(--slot, 410px) 100%, transparent 97%, #000);
+  -webkit-mask: var(--m1), var(--m2);
+  -webkit-mask-composite: source-in;
+  mask: var(--m1), var(--m2);
+  mask-composite: intersect;
+}
+
+/* Cotton Paper Tooth Texture */
+.tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.20;
+  mix-blend-mode: hard-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.5'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Pointer Card Gloss */
+.tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    circle 260px at var(--gx2, 50%) var(--gy2, 50%),
+    rgba(255, 255, 255, 0.34),
+    transparent 70%
+  );
+}
+
+/* Left Panel (.tag-slot) */
+.tag-slot {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--ac, #ff7a3d) 72%, #fbf7ec);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.38'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light;
+  border-right: 2px dashed rgba(23, 21, 15, 0.6);
+  box-shadow: inset -1px 0 0 rgba(255, 253, 248, 0.5);
+  overflow: hidden;
+}
+
+/* Halftone dot corner in left panel */
+.tag-slot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(23, 21, 15, 0.22) 1.5px, transparent 2px) 0 0 / 11px 11px;
+  -webkit-mask: linear-gradient(155deg, transparent 25%, #000 100%);
+  mask: linear-gradient(155deg, transparent 25%, #000 100%);
+}
+
+.tag-slot .peel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(23, 21, 15, 0.7);
+}
+
+.tag-slot .place {
+  width: calc(var(--ss, 260px) * 1.05);
+  height: calc(var(--ss, 260px) * 1.05);
+  rotate: -4deg;
+  border-radius: 28%;
+  border: 2.5px dashed rgba(23, 21, 15, 0.5);
+  background: rgba(255, 253, 248, 0.28);
+  box-shadow: inset 0 2px 5px rgba(23, 21, 15, 0.14);
+}
+
+.tag-slot .place.free-place {
+  border-radius: 50%;
+}
+
+.tag-slot .big {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  font-family: var(--display);
+  font-size: clamp(54px, 6.4vw, 96px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(23, 21, 15, 0.45);
+  pointer-events: none;
+}
+
+/* Right Panel (.tag-main) */
+.tag-main {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tag-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 18px 22px 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 2px 0 0 var(--ink);
+}
+
+.chip.st {
+  background: var(--pink);
+  rotate: -4deg;
+}
+
+.chip.st[hidden] {
+  display: none;
+}
+
+.tag .no {
+  margin-left: auto;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: var(--FOIL) 0% 50% / 320% 100%;
+  animation: foil 5s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1.5px 0 rgba(23, 21, 15, 0.18);
+  white-space: nowrap;
+}
+
+@keyframes foil {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.tag-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  clip-path: inset(0);
+  padding: 12px 24px 10px;
+}
+
+.tag-body h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  color: var(--ac, #fc4c02);
+  -webkit-text-stroke: 0.09em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.045em 0.06em 0 var(--ink);
+}
+
+.tag-body .line {
+  margin: 10px 0 0;
+  font-size: clamp(14.5px, 1.3vw, 17px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #36332b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.tag-body .story {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.52;
+  color: #5b564b;
+}
+
+.tag-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.stat-chip {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.82);
+  box-shadow: 0 0 0 1.25px rgba(23, 21, 15, 0.22);
+}
+
+.stat-chip-lbl {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6b655a;
+}
+
+.stat-chip-val {
+  display: block;
+  font-family: var(--display);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.stat-chip-delta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #15803d;
+}
+
+/* Interactive RARE Monthly Chart Widget inside Right Panel */
+.tag-chart-wrap {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 2px 0 0 var(--ink);
+}
+
+.tag-chart-wrap[hidden] {
+  display: none;
+}
+
+.tag-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.tag-chart-title {
+  color: #6b655a;
+  letter-spacing: 0.06em;
+}
+
+.tag-chart-readout {
+  color: var(--strava);
+}
+
+.mini-rings-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.mini-ring-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mini-ring-btn:hover,
+.mini-ring-btn.is-active {
+  background: rgba(252, 76, 2, 0.10);
+  border-color: rgba(252, 76, 2, 0.40);
+}
+
+.mini-ring-svg {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+}
+
+.mini-ring-track {
+  fill: none;
+  stroke: #e6e2d8;
+  stroke-width: 5;
+}
+
+.mini-ring-arc {
+  fill: none;
+  stroke: var(--strava);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 600ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mini-ring-lbl {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.mini-ring-lbl b {
+  font-family: var(--display);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mini-ring-lbl small {
+  font-family: var(--mono);
+  font-size: 7px;
+  color: #6b655a;
+}
+
+.mini-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.mini-bar-btn {
+  display: grid;
+  grid-template-columns: 26px 1fr 24px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 3px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mini-bar-btn:hover,
+.mini-bar-btn.is-active {
+  background: rgba(252, 76, 2, 0.10);
+}
+
+.mini-bar-m {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #5b564b;
+}
+
+.mini-bar-track {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: #ece8de;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fc4c02, #ff7a2e);
+  transition: width 600ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mini-bar-v {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Bold Pill CTA (.go a) */
+.go {
+  margin-top: 12px;
+}
+
+.go[hidden] {
+  display: none;
+}
+
+.go a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fffdf8;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 3px 0 0 var(--ink);
+  transition: translate 0.14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.14s ease;
+}
+
+.go a:hover {
+  translate: 0 -1px;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 4px 0 0 var(--ink);
+}
+
+.go a:active {
+  translate: 0 3px;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 0 0 0 var(--ink);
+}
+
+/* Card Footer (.tag-foot) — zero-truncation flex layout */
+.tag-foot {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 54px;
+  margin: 0 22px;
+  padding: 8px 0;
+  border-top: 2px solid rgba(23, 21, 15, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.foot-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.foot-left .bars {
+  width: 44px;
+  height: 18px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 13px
+  );
+  opacity: 0.78;
+}
+
+.foot-left .by {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: rgba(23, 21, 15, 0.65);
+  white-space: nowrap;
+}
+
+.foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-btn,
+#down {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 30px;
+  border-radius: 99px;
+  border: none;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 2px 0 0 var(--ink);
+  transition: translate 0.12s ease, box-shadow 0.12s ease;
+}
+
+.step-btn {
+  width: 30px;
+  padding: 0;
+}
+
+#down {
+  padding: 0 10px 0 12px;
+}
+
+#down kbd {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: #fffdf8;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.step-btn:hover,
+#down:hover {
+  translate: 0 -1px;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 3px 0 0 var(--ink);
+}
+
+.step-btn:active,
+#down:active {
+  translate: 0 2px;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 0 0 0 var(--ink);
+}
+
+/* ==========================================================================
+   Top-Right HUD (#home + 9-Color Mat Swatcher) & Bottom Corners
+   ========================================================================== */
+.top-right-hud {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 5090;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px 0 11px;
+  border: none;
+  border-radius: 99px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 3px 0 0 var(--ink);
+  transition: translate 0.14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.14s ease;
+}
+
+.hud-btn:hover {
+  translate: 0 -1px;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 4px 0 0 var(--ink);
+}
+
+.hud-btn:active {
+  translate: 0 3px;
+  box-shadow: 0 0 0 1.25px var(--ink), 0 0 0 0 var(--ink);
+}
+
+#home {
+  display: none;
+}
+
+html.from-cycling #home {
+  display: inline-flex;
+}
+
+.mat-control {
+  position: relative;
+}
+
+.mat-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--mat-swatch);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.mat-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 214px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 5px 0 0 var(--ink), 0 18px 34px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top right;
+  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mat-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mat-pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.mat-pop-kicker {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #6b655a;
+}
+
+.mat-pop-name {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mat-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.mat-sw {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--sw);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.18s ease;
+}
+
+.mat-sw:hover {
+  transform: scale(1.12);
+}
+
+.mat-sw[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #fffdf8, 0 0 0 4px var(--ink);
+  transform: scale(1.06);
+}
+
+/* Bottom-Center Hint */
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 8.5%;
+  transform: translateX(-50%);
+  z-index: 30;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg-soft);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+
+#stage.packed .opened-only,
+#stage.opened .packed-only {
+  display: none;
+}
+
+/* Bottom Corners (Exact pack.css .corner style) */
+.corner {
+  position: fixed;
+  bottom: 16px;
+  z-index: 5090;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+#by {
+  left: 20px;
+}
+
+#by a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#by a strong {
+  border-bottom: 1.5px solid var(--fg-soft);
+}
+
+.seen-count {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.tidy-link {
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1.25px solid var(--fg-soft);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.tidy-link:hover,
+.tidy-link[aria-pressed="true"] {
+  background: #fffdf8;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+#sound {
+  right: 20px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#sound[aria-pressed="true"] .s-off,
+#sound[aria-pressed="false"] .s-on {
+  display: none;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 56px;
+  z-index: 5200;
+  padding: 8px 15px;
+  border-radius: 99px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 3px 0 0 var(--ink), 0 12px 24px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   Responsive — Mobile (<= 700px) Vertical 2-Panel Card & Clean Corners
+   ========================================================================== */
+@media (max-width: 700px) {
+  .tagwrap {
+    transform-origin: 50% calc(var(--slot, 180px) / 2);
+  }
+
+  .tag {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--slot, 220px) minmax(0, 1fr);
+    --m1: radial-gradient(circle var(--nick) at 0 var(--slot, 220px), transparent 97%, #000);
+    --m2: radial-gradient(circle var(--nick) at 100% var(--slot, 220px), transparent 97%, #000);
+  }
+
+  .tag-slot {
+    border-right: none;
+    border-bottom: 2px dashed rgba(23, 21, 15, 0.6);
+    box-shadow: inset 0 -1px 0 rgba(255, 253, 248, 0.5);
+  }
+
+  .tag-top {
+    padding: 12px 16px 0;
+  }
+
+  .tag-body {
+    padding: 10px 16px 10px;
+  }
+
+  .tag-body h2 {
+    font-size: 26px;
+  }
+
+  .tag-body .line {
+    font-size: 14px;
+  }
+
+  .tag-foot {
+    margin: 0 16px;
+    min-height: 48px;
+  }
+
+  #down kbd {
+    display: none;
+  }
+
+  .hint {
+    bottom: 54px;
+    font-size: 13px;
+  }
+
+  #by {
+    left: 14px;
+    bottom: 14px;
+    font-size: 12px;
+  }
+
+  #by a {
+    display: none;
+  }
+
+  .by-sep {
+    display: none !important;
+  }
+
+  #sound {
+    right: 14px;
+    bottom: 14px;
+    font-size: 12px;
+  }
+
+  .top-right-hud {
+    top: 12px;
+    right: 12px;
+  }
+
+  .hud-btn {
+    height: 32px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

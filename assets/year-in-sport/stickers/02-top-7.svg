@@ -1,0 +1,32 @@
+<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Crisp solid white die-cut backing contour (ZERO glow) -->
+      <g fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M84 180 H176 V274 L130 248 L84 274 Z" stroke-width="24"/>
+        <path d="M130 24 L216 70 Q228 77 228 92 V168 Q228 183 216 190 L130 236 L44 190 Q32 183 32 168 V92 Q32 77 44 70 Z" stroke-width="24"/>
+        <path d="M44 46 Q44 64 26 64 Q44 64 44 82 Q44 64 62 64 Q44 64 44 46 Z" stroke-width="14"/>
+        <path d="M222 86 Q222 108 200 108 Q222 108 222 130 Q222 108 244 108 Q222 108 222 86 Z" stroke-width="14"/>
+      </g>
+      <!-- Forked Ribbon Tail -->
+      <path d="M84 182 H176 V274 L130 248 L84 274 Z" fill="#FC4C02" stroke="#17150F" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Outer Orange Hexagon Badge -->
+      <path d="M130 24 L216 70 Q228 77 228 92 V168 Q228 183 216 190 L130 236 L44 190 Q32 183 32 168 V92 Q32 77 44 70 Z"
+        fill="#FC4C02" stroke="#17150F" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Inner Crisp White Hexagon -->
+      <path d="M130 37 L206 78 Q215 83 215 95 V165 Q215 177 206 182 L130 223 L54 182 Q45 177 45 165 V95 Q45 83 54 78 Z"
+        fill="#FFFFFF" stroke="#17150F" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Orange Bicycle Icon -->
+      <g transform="translate(101 58) scale(0.58)" fill="none" stroke="#FC4C02" stroke-width="6.8" stroke-linecap="butt" stroke-linejoin="round">
+    <circle cx="22.5" cy="44.5" r="14.5"/>
+    <circle cx="73.5" cy="44.5" r="14.5"/>
+    <path d="M20.5 9.5 H37.5"/>
+    <path d="M28.5 9.5 L45 44.5 H22.5 L34 21 H62.5 L45 44.5"/>
+    <path d="M73.5 44.5 L58.5 9.5 H74.5 A6.5 6.5 0 0 1 74.5 22.5 H71.5"/>
+  </g>
+      <text x="130" y="138" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="44" font-weight="900" letter-spacing="-1.5" fill="#17150F">TOP 7%</text>
+      <text x="130" y="160" text-anchor="middle" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#524E46">RIDE DISTANCE</text>
+      <text x="130" y="187" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="24" font-weight="800" fill="#17150F">3,136 km</text>
+      <!-- Lavender Sparkles -->
+      <path d="M44 44 Q44 64 24 64 Q44 64 44 84 Q44 64 64 64 Q44 64 44 44 Z" fill="#E9D5FF" stroke="#17150F" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M222 84 Q222 108 198 108 Q222 108 222 132 Q222 108 246 108 Q222 108 222 84 Z" fill="#E9D5FF" stroke="#17150F" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M58 212 Q58 226 44 226 Q58 226 58 240 Q58 226 72 226 Q58 226 58 212 Z" fill="#E9D5FF" stroke="#17150F" stroke-width="2.8" stroke-linejoin="round"/>
+    </svg>

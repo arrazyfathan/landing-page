@@ -1,0 +1,43 @@
+<svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Crisp Solid White Die-Cut Vinyl Contour -->
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="52" y="32" width="136" height="46" rx="22" stroke-width="34"/>
+        <rect x="50" y="76" width="222" height="60" rx="22" stroke-width="34"/>
+        <path d="M294 34 C308 58 312 72 308 82 C317 76 322 65 324 56 C336 74 338 108 320 124 C304 137 278 134 268 118 C258 102 266 80 278 65 C286 55 292 44 294 34 Z" stroke-width="38"/>
+        <path d="M40 100 Q40 116 24 116 Q40 116 40 132 Q40 116 56 116 Q40 116 40 100 Z" stroke-width="28"/>
+        <path d="M26 130 Q26 142 14 142 Q26 142 26 154 Q26 142 38 142 Q26 142 26 130 Z" stroke-width="24"/>
+        <rect x="34" y="132" width="356" height="92" rx="34" stroke-width="36"/>
+        <rect x="280" y="210" width="106" height="40" rx="20" stroke-width="34"/>
+      </g>
+
+      <!-- Authentic STRAVA Geometric Wordmark (traced 1:1 from official mark) -->
+      <g fill="#17150F" transform="translate(57 39) scale(0.425)">
+        <path d="M26 1 C35.5 1 43.5 3.8 50 8.5 L41 20.5 C35.5 16.8 30.2 15 25 15 C22 15 20.5 16.1 20.5 17.6 C20.5 19.4 22.5 20.6 28 21.8 C42 24.6 51 29.5 51 39.2 C51 50.5 41 56.5 26.5 56.5 C16 56.5 6 53 0.5 47 L9.5 36.5 C15.5 40.8 21.5 42.5 26.5 42.5 C30.5 42.5 33 41.2 33 39.2 C33 37.2 30.5 36 24.5 34.7 C11 31.8 2.5 27 2.5 17.6 C2.5 6.8 12.5 1 26 1 Z"/>
+        <path d="M53 2 H103 V17 H86.5 V55.5 H69.5 V17 H53 Z"/>
+        <path fill-rule="evenodd" d="M108 2 H136 C150.5 2 158.5 9.5 158.5 21.2 C158.5 29.2 154.5 35 147 37.5 L158.5 55.5 H139 L129.5 39.5 H125.5 V55.5 H108 Z M125.5 16.5 V27.5 H135 C139.2 27.5 140.5 25 140.5 22 C140.5 19 139.2 16.5 135 16.5 Z"/>
+        <path d="M185.5 0 L214 55.5 H195 L185.5 35.5 L175.5 55.5 H157 Z"/>
+        <path d="M199.5 2 H218.5 L228 21.5 L237.5 2 H256.5 L228 57 Z"/>
+        <path d="M270.5 0 L299.5 55.5 H280 L270.5 35.5 L261 55.5 H242 Z"/>
+      </g>
+
+      <!-- YEAR IN Clean Geometric Text -->
+      <text x="56" y="124" font-family="Geist,system-ui,sans-serif" font-size="52" font-weight="500" letter-spacing="1.5" fill="#17150F">YEAR IN</text>
+
+      <!-- Twin 4-Point Black Sparkles -->
+      <path d="M40 99 Q40 116 23 116 Q40 116 40 133 Q40 116 57 116 Q40 116 40 99 Z" fill="#17150F"/>
+      <path d="M26 130 Q26 142 14 142 Q26 142 26 154 Q26 142 38 142 Q26 142 26 130 Z" fill="#17150F"/>
+
+      <!-- Bold Strava-Orange Flame with Crisp Ink Outline -->
+      <path d="M294 34 C308 58 312 72 308 82 C317 76 322 65 324 56 C336 74 338 108 320 124 C304 137 278 134 268 118 C258 102 266 80 278 65 C286 55 292 44 294 34 Z"
+        fill="#FC4C02" stroke="#17150F" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- Chunky Italic SPORT with Hard Offset Ink Shadow -->
+      <g transform="skewX(-7) translate(16 0)">
+        <text x="35" y="220" font-family="Gabarito,system-ui,sans-serif" font-size="112" font-weight="900" letter-spacing="-2.5" fill="#17150F">SPORT</text>
+        <text x="30" y="215" font-family="Gabarito,system-ui,sans-serif" font-size="112" font-weight="900" letter-spacing="-2.5" fill="#FC4C02" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">SPORT</text>
+      </g>
+
+      <!-- Bottom-Right 2026 White Pill -->
+      <rect x="280" y="210" width="106" height="40" rx="20" fill="#FFFFFF" stroke="#17150F" stroke-width="4"/>
+      <text x="333" y="238" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="25" font-weight="900" letter-spacing="0.8" fill="#17150F">2026</text>
+    </svg>

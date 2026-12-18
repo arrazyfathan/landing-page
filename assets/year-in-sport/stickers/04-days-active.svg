@@ -1,0 +1,58 @@
+<svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="272" height="272" rx="74" fill="#ffffff"/><clipPath id="sq-04-days-active"><rect x="20" y="20" width="240" height="240" rx="55"/></clipPath><g transform="translate(20 20)" clip-path="url(#sq-04-days-active)">
+      <rect width="240" height="240" fill="#FC4C02"/>
+      <rect x="16" y="34" width="208" height="190" rx="22" fill="#FFFFFF" stroke="#17150F" stroke-width="3.5"/>
+      <rect x="24" y="20" width="112" height="26" rx="13" fill="#17150F"/>
+      <text x="80" y="37" text-anchor="middle" font-family="Geist Mono,monospace" font-size="10.5" font-weight="700" fill="#fff">DAYS ACTIVE</text>
+      <rect x="148" y="14" width="76" height="36" rx="18" fill="#17150F" stroke="#fff" stroke-width="3"/>
+      <text x="186" y="39" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="25" font-weight="900" fill="#fff">214</text>
+      
+      <circle cx="62" cy="80" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="62" cy="80" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="44.8 81.7"
+        transform="rotate(-90 62 80)"/>
+      <circle cx="120" cy="80" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="120" cy="80" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="35.0 81.7"
+        transform="rotate(-90 120 80)"/>
+      <circle cx="178" cy="80" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="178" cy="80" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="21.1 81.7"
+        transform="rotate(-90 178 80)"/>
+      <circle cx="62" cy="118" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="62" cy="118" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="27.2 81.7"
+        transform="rotate(-90 62 118)"/>
+      <circle cx="120" cy="118" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="120" cy="118" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="44.8 81.7"
+        transform="rotate(-90 120 118)"/>
+      <circle cx="178" cy="118" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="178" cy="118" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="65.3 81.7"
+        transform="rotate(-90 178 118)"/>
+      <circle cx="62" cy="156" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="62" cy="156" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="65.9 81.7"
+        transform="rotate(-90 62 156)"/>
+      <circle cx="120" cy="156" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="120" cy="156" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="60.6 81.7"
+        transform="rotate(-90 120 156)"/>
+      <circle cx="178" cy="156" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="178" cy="156" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="54.5 81.7"
+        transform="rotate(-90 178 156)"/>
+      <circle cx="62" cy="194" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="62" cy="194" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="58.0 81.7"
+        transform="rotate(-90 62 194)"/>
+      <circle cx="120" cy="194" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="120" cy="194" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="57.2 81.7"
+        transform="rotate(-90 120 194)"/>
+      <circle cx="178" cy="194" r="13" fill="none" stroke="#E5E1D8" stroke-width="5"/>
+      <circle cx="178" cy="194" r="13" fill="none" stroke="#FC4C02" stroke-width="5"
+        stroke-linecap="round" stroke-dasharray="39.5 81.7"
+        transform="rotate(-90 178 194)"/>
+      <path d="M32 10 Q32 22 20 22 Q32 22 32 34 Q32 22 44 22 Q32 22 32 10 Z" fill="#E9D5FF" stroke="#17150F" stroke-width="2.2"/>
+    </g><rect x="20" y="20" width="240" height="240" rx="55" fill="none" stroke="#17150F" stroke-width="3.5"/></svg>
