@@ -3,17 +3,16 @@
   "title": "Apps & Products",
   "kicker": "AR RAZY · MOBILE",
   "pill": "NO. 01",
-  "badge": "12 PCS",
+  "badge": "11 PCS",
   "band": "Android · iOS · Flutter · KMP",
   "rearNote": "Built to ship.",
   "matWatermark": "CUTTING MAT  ·  A3  ·  45 × 30 CM  ·  APPS & PRODUCTS",
   "items": [
     {
       "id": "app-jaklingko",
-      "serial": "No. 01 / 12",
+      "serial": "No. 01 / 11",
       "category": "Production · Transit",
-      "rarity": "rare",
-      "rarityLabel": "RARE · PRODUCTION",
+      "rarity": "standard",
       "title": "JakLingko",
       "tagline": "Jakarta's integrated public transit super-app connecting MRT, LRT, TransJakarta, and commuter rail.",
       "story": "Helped engineer mobile commuter flows for one of Indonesia's largest multimodal transit ecosystems — route planning, QR ticketing, and dependable daily reliability under real city network conditions.",
@@ -29,10 +28,9 @@
     },
     {
       "id": "app-pocketrig",
-      "serial": "No. 02 / 12",
+      "serial": "No. 02 / 11",
       "category": "Open Source · DevTool",
-      "rarity": "rare",
-      "rarityLabel": "RARE · DEVTOOL",
+      "rarity": "standard",
       "title": "PocketRig",
       "tagline": "Offline 1-tap Android profile switcher turning your daily-driver phone into a clean test rig.",
       "story": "Built with Kotlin, Jetpack Compose, Clean Architecture, MVI, and Jetpack Glance — switch seamlessly between Pocket Safe (banking-friendly), Desk Rig (ADB/USB), and QA Inspector (on-device VPN throttling).",
@@ -42,16 +40,15 @@
         { "label": "License", "value": "Open Source" }
       ],
       "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/PocketRig", "external": true },
-      "posDesktop": { "x": 38, "y": 23 },
+      "posDesktop": { "x": 38, "y": 24 },
       "posTablet": { "x": 50, "y": 20 },
       "rot": 3.4
     },
     {
       "id": "app-obscurenv",
-      "serial": "No. 03 / 12",
+      "serial": "No. 03 / 11",
       "category": "Open Source · Security",
-      "rarity": "rare",
-      "rarityLabel": "RARE · CLI + API",
+      "rarity": "standard",
       "title": "Obscurenv",
       "tagline": "Self-hosted, zero-knowledge encrypted .env secret storage with a Go CLI and REST backend.",
       "story": "Designed so teams and solo builders can sync environment secrets cleanly without trusting plaintext third-party dashboards — end-to-end encrypted before leaving your terminal.",
@@ -61,13 +58,13 @@
         { "label": "Surface", "value": "CLI · REST API" }
       ],
       "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/obscurenv", "external": true },
-      "posDesktop": { "x": 62, "y": 24 },
+      "posDesktop": { "x": 62, "y": 25 },
       "posTablet": { "x": 80, "y": 21 },
       "rot": -3.5
     },
     {
       "id": "app-hiigeek",
-      "serial": "No. 04 / 12",
+      "serial": "No. 04 / 11",
       "category": "Production · Creative Hub",
       "rarity": "standard",
       "title": "HiiGeek (GIK UGM)",
@@ -79,13 +76,13 @@
         { "label": "Status", "value": "Shipped · Prod" }
       ],
       "link": { "label": "HiiGeek on Play Store", "href": "https://play.google.com/store/search?q=HiiGeek&c=apps", "external": true },
-      "posDesktop": { "x": 85, "y": 25 },
+      "posDesktop": { "x": 85, "y": 26 },
       "posTablet": { "x": 20, "y": 41 },
       "rot": 4.0
     },
     {
       "id": "app-kosmo",
-      "serial": "No. 05 / 12",
+      "serial": "No. 05 / 11",
       "category": "Production · GovTech",
       "rarity": "standard",
       "title": "Kosmo",
@@ -96,13 +93,13 @@
         { "label": "Partner", "value": "Gamatechno" },
         { "label": "Status", "value": "Shipped · Prod" }
       ],
-      "posDesktop": { "x": 14, "y": 53 },
+      "posDesktop": { "x": 15, "y": 54 },
       "posTablet": { "x": 50, "y": 41 },
       "rot": 3.6
     },
     {
       "id": "app-gtr-click",
-      "serial": "No. 06 / 12",
+      "serial": "No. 06 / 11",
       "category": "Production · Enterprise",
       "rarity": "standard",
       "title": "GTR Click",
@@ -113,13 +110,13 @@
         { "label": "Client", "value": "GTR Indonesia" },
         { "label": "Status", "value": "Shipped · Prod" }
       ],
-      "posDesktop": { "x": 37, "y": 51 },
+      "posDesktop": { "x": 38, "y": 52 },
       "posTablet": { "x": 80, "y": 41 },
       "rot": -4.0
     },
     {
       "id": "app-tudu",
-      "serial": "No. 07 / 12",
+      "serial": "No. 07 / 11",
       "category": "Open Source · KMP",
       "rarity": "standard",
       "title": "Tudu Journal",
@@ -130,13 +127,13 @@
         { "label": "Targets", "value": "Android · iOS · Desk" }
       ],
       "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/tudu-mobile", "external": true },
-      "posDesktop": { "x": 61, "y": 53 },
+      "posDesktop": { "x": 62, "y": 53 },
       "posTablet": { "x": 20, "y": 61 },
       "rot": 3.2
     },
     {
       "id": "app-kbbi",
-      "serial": "No. 08 / 12",
+      "serial": "No. 08 / 11",
       "category": "Open Source · Language",
       "rarity": "standard",
       "title": "KBBI",
@@ -147,13 +144,13 @@
         { "label": "Mode", "value": "Offline-First" }
       ],
       "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/kbbi", "external": true },
-      "posDesktop": { "x": 16, "y": 79 },
+      "posDesktop": { "x": 85, "y": 53 },
       "posTablet": { "x": 50, "y": 61 },
       "rot": -3.1
     },
     {
       "id": "app-lerun",
-      "serial": "No. 09 / 12",
+      "serial": "No. 09 / 11",
       "category": "Open Source · Fitness",
       "rarity": "standard",
       "title": "Lerun",
@@ -164,13 +161,13 @@
         { "label": "Structure", "value": "Multi-Module Clean" }
       ],
       "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/Lerun", "external": true },
-      "posDesktop": { "x": 39, "y": 78 },
+      "posDesktop": { "x": 24, "y": 79 },
       "posTablet": { "x": 80, "y": 61 },
       "rot": 4.4
     },
     {
       "id": "app-newsapp",
-      "serial": "No. 10 / 12",
+      "serial": "No. 10 / 11",
       "category": "Open Source · Modular",
       "rarity": "standard",
       "title": "NewsApp",
@@ -181,13 +178,13 @@
         { "label": "Pattern", "value": "Clean Modular" }
       ],
       "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/NewsApp", "external": true },
-      "posDesktop": { "x": 62, "y": 79 },
-      "posTablet": { "x": 20, "y": 80 },
+      "posDesktop": { "x": 50, "y": 78 },
+      "posTablet": { "x": 32, "y": 80 },
       "rot": -3.7
     },
     {
       "id": "app-moviequ",
-      "serial": "No. 11 / 12",
+      "serial": "No. 11 / 11",
       "category": "Open Source · Media",
       "rarity": "standard",
       "title": "MovieQu",
@@ -198,29 +195,9 @@
         { "label": "Focus", "value": "Reactive UI & Feeds" }
       ],
       "link": { "label": "Browse GitHub Repos", "href": "https://github.com/arrazyfathan?tab=repositories", "external": true },
-      "posDesktop": { "x": 85, "y": 78 },
-      "posTablet": { "x": 50, "y": 80 },
+      "posDesktop": { "x": 76, "y": 79 },
+      "posTablet": { "x": 68, "y": 80 },
       "rot": 2.9
-    },
-    {
-      "id": "app-career-gold",
-      "serial": "Bonus",
-      "category": "Gold Foil · All-Time",
-      "rarity": "gold",
-      "rarityLabel": "GOLD FOIL · BUILDER",
-      "title": "4+ Years Shipping Mobile",
-      "tagline": "11+ production and open-source apps shipped across Android, iOS, Flutter, and Kotlin Multiplatform.",
-      "story": "From public transit and enterprise ESS to developer utilities and KMP side projects — focused on clean architecture, smooth motion, and apps people genuinely enjoy opening.",
-      "stats": [
-        { "label": "Experience", "value": "4+ Years" },
-        { "label": "Core Stack", "value": "Kotlin · Compose" },
-        { "label": "Cross-Platform", "value": "Flutter · KMP" },
-        { "label": "Base", "value": "Surakarta, ID" }
-      ],
-      "link": { "label": "Explore GitHub Profile", "href": "https://github.com/arrazyfathan", "external": true },
-      "posDesktop": { "x": 85, "y": 53 },
-      "posTablet": { "x": 80, "y": 80 },
-      "rot": -4.0
     }
   ]
 }

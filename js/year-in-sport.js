@@ -24,7 +24,7 @@ import {
   APPS_MINI_ART,
   APPS_MINI_LAYOUT,
   APPS_PACK_LOGO_SVG,
-} from './apps-pack-art.js?v=2';
+} from './apps-pack-art.js?v=3';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');
@@ -64,6 +64,7 @@ const packSwBtns = Array.from(document.querySelectorAll('.pack-sw-btn'));
 const packKickerEl = document.getElementById('pack-kicker');
 const packPillEl = document.getElementById('pack-pill');
 const packLogoSlotEl = document.getElementById('pack-logo-slot');
+const packBurstCountEl = document.getElementById('pack-burst-count');
 const packBandCopyEl = document.getElementById('pack-band-copy');
 const packRearNoteEl = document.getElementById('pack-rear-note');
 const tagFootByEl = document.getElementById('tag-foot-by');
@@ -124,11 +125,12 @@ const PACK_REGISTRY = {
   apps: {
     id: 'apps',
     pageTitle: 'Apps & Products Pack — Ar Razy Fathan Rabbani',
-    dataUrl: '/assets/packs/apps.json?v=2',
-    posKey: 'arrazy-pack-apps-pos-v1',
-    seenKey: 'arrazy-pack-apps-seen-v1',
+    dataUrl: '/assets/packs/apps.json?v=3',
+    posKey: 'arrazy-pack-apps-pos-v2',
+    seenKey: 'arrazy-pack-apps-seen-v2',
     kicker: 'AR RAZY · MOBILE',
     pill: 'NO. 01',
+    pieceCount: '11',
     band: 'Android · iOS · Flutter · KMP',
     rearNote: 'Built to ship.',
     footBy: 'APPS & PRODUCTS · AR RAZY',
@@ -137,7 +139,7 @@ const PACK_REGISTRY = {
     art: APPS_STICKER_ART,
     miniArt: APPS_MINI_ART,
     miniLayout: APPS_MINI_LAYOUT,
-    toastComplete: 'All 12 Apps & Products stickers inspected!',
+    toastComplete: 'All 11 Apps & Products stickers inspected!',
     defaultBackHref: '/',
     defaultBackLabel: 'home',
   },
@@ -149,6 +151,7 @@ const PACK_REGISTRY = {
     seenKey: 'arrazy-yis-seen-v3',
     kicker: 'STRAVA · AR RAZY',
     pill: 'NO. 26',
+    pieceCount: '12',
     band: '3,554 km · Solo Raya 2026',
     rearNote: 'Thanks for riding.',
     footBy: 'YEAR IN SPORT · 2026',
@@ -294,6 +297,7 @@ function applyPackChrome() {
   if (packKickerEl) packKickerEl.textContent = pack.kicker;
   if (packPillEl) packPillEl.textContent = pack.pill;
   if (packLogoSlotEl && pack.logoSvg) packLogoSlotEl.innerHTML = pack.logoSvg;
+  if (packBurstCountEl && pack.pieceCount) packBurstCountEl.textContent = pack.pieceCount;
   if (packBandCopyEl) packBandCopyEl.textContent = pack.band;
   if (packRearNoteEl) packRearNoteEl.textContent = pack.rearNote;
   if (tagFootByEl) tagFootByEl.textContent = pack.footBy;
@@ -1658,7 +1662,7 @@ function populateCardInfo(item, idx) {
   tagWrapEl.style.setProperty('--ac', ac);
   tagPlaceEl.className = art.shape === 'free' ? 'place free-place' : 'place';
 
-  tagBigEl.textContent = idx === items.length - 1 ? '★' : String(idx + 1).padStart(2, '0');
+  tagBigEl.textContent = item.rarity === 'gold' ? '★' : String(idx + 1).padStart(2, '0');
   tagChipEl.textContent = item.category;
 
   if (item.rarity && item.rarity !== 'standard') {
