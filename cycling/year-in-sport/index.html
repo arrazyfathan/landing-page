@@ -42,7 +42,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="prefetch" href="/cycling/" />
-  <link rel="stylesheet" href="/css/year-in-sport.css?v=16" />
+  <link rel="stylesheet" href="/css/year-in-sport.css?v=18" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -119,9 +119,21 @@
   ></script>
 </head>
 <body>
-  <div id="stage" class="packed">
+  <div id="stage" class="packed" data-default-pack="cycling" data-pack-theme="cycling">
     <!-- Crisp Dynamic SVG Cutting Mat -->
     <svg id="mat" aria-hidden="true"></svg>
+
+    <!-- Lightweight Top-Center Pack Switcher Pill (visible in both sealed & opened states) -->
+    <nav class="pack-switcher" id="pack-switcher" role="tablist" aria-label="Choose collector sticker pack">
+      <button type="button" class="pack-sw-btn" role="tab" aria-selected="false" data-pack-id="apps">
+        <span class="pack-sw-dot pack-sw-dot--apps" aria-hidden="true"></span>
+        <span>01 &middot; Apps</span>
+      </button>
+      <button type="button" class="pack-sw-btn" role="tab" aria-selected="true" data-pack-id="cycling">
+        <span class="pack-sw-dot pack-sw-dot--cycling" aria-hidden="true"></span>
+        <span>02 &middot; Year in Sport</span>
+      </button>
+    </nav>
 
     <!-- Physical Sticker Pack Rig (pouch shadow + back + stickers inside + cellophane front + cardboard top) -->
     <div id="rig" class="sway">
@@ -154,8 +166,8 @@
                 <span class="staple l" aria-hidden="true"></span>
                 <span class="staple r" aria-hidden="true"></span>
                 <div class="card-top">
-                  <span class="kicker">STRAVA &middot; AR RAZY</span>
-                  <span class="no-pill">NO. 26</span>
+                  <span class="kicker" id="pack-kicker">STRAVA &middot; AR RAZY</span>
+                  <span class="no-pill" id="pack-pill">NO. 26</span>
                 </div>
                 <div class="card-mid">
                   <h1 class="pack-title" id="pack-logo-slot" aria-label="Strava Year in Sport 2026"></h1>
@@ -169,7 +181,7 @@
                 </div>
                 <div class="band">
                   <span class="bars" aria-hidden="true"></span>
-                  <span class="band-copy">3,554 km &middot; Solo Raya 2026</span>
+                  <span class="band-copy" id="pack-band-copy">3,554 km &middot; Solo Raya 2026</span>
                 </div>
                 <i class="curl" aria-hidden="true"></i>
               </div>
@@ -188,7 +200,7 @@
                 <div class="card rear">
                   <span class="staple-back l"></span>
                   <span class="staple-back r"></span>
-                  <span class="rear-note">Thanks for riding.</span>
+                  <span class="rear-note" id="pack-rear-note">Thanks for riding.</span>
                   <i class="curl" aria-hidden="true"></i>
                 </div>
               </div>
@@ -234,7 +246,7 @@
     <div class="top-right-hud">
       <a href="/cycling/" id="home" class="hud-btn" aria-label="Back to Cycling page">
         <span aria-hidden="true">&larr;</span>
-        <span>cycling</span>
+        <span id="home-label">cycling</span>
       </a>
 
       <div class="mat-control" id="mat-control">
@@ -353,7 +365,7 @@
             <div class="tag-foot">
               <div class="foot-left">
                 <span class="bars" aria-hidden="true"></span>
-                <span class="by">YEAR IN SPORT &middot; 2026</span>
+                <span class="by" id="tag-foot-by">YEAR IN SPORT &middot; 2026</span>
               </div>
               <div class="foot-right">
                 <button type="button" class="step-btn" id="prev-card" aria-label="Previous sticker" title="Previous (Left Arrow)">&larr;</button>
@@ -373,6 +385,6 @@
   <!-- Micro Toast -->
   <div id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="/js/year-in-sport.js?v=13"></script>
+  <script type="module" src="/js/year-in-sport.js?v=15"></script>
 </body>
 </html>

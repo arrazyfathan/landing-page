@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-mat="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sticker Packs — Ar Razy Fathan Rabbani</title>
+  <meta name="description" content="Tear open Ar Razy's interactive collector sticker packs on an architectural cutting mat — Pack 01: Apps & Products built so far, and Pack 02: Strava Year in Sport 2026." />
+  <meta name="author" content="Ar Razy Fathan Rabbani" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#095848" />
+  <link rel="canonical" href="https://arrazyfathan.com/packs/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ar Razy Fathan Rabbani" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://arrazyfathan.com/packs/" />
+  <meta property="og:title" content="Sticker Packs — Ar Razy Fathan Rabbani" />
+  <meta property="og:description" content="Interactive collector sticker packs — tear open shipped mobile apps & products (NO. 01) or Strava Year in Sport 2026 (NO. 26) on a cutting mat." />
+  <meta property="og:image" content="https://arrazyfathan.com/assets/og-year-in-sport.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@arrazyfathan" />
+  <meta name="twitter:title" content="Sticker Packs — Ar Razy Fathan Rabbani" />
+  <meta name="twitter:description" content="Interactive collector sticker packs — Apps & Products (12 PCS) + Strava Year in Sport 2026 (12 PCS)." />
+  <meta name="twitter:image" content="https://arrazyfathan.com/assets/og-year-in-sport.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gabarito:wght@700;800;900&family=Geist+Mono:wght@500;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicons & Manifest -->
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="prefetch" href="/" />
+  <link rel="prefetch" href="/cycling/" />
+  <link rel="stylesheet" href="/css/year-in-sport.css?v=18" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://arrazyfathan.com/packs/#webpage",
+          "url": "https://arrazyfathan.com/packs/",
+          "name": "Sticker Packs — Ar Razy Fathan Rabbani",
+          "description": "Interactive collector sticker packs featuring shipped mobile apps & open-source products plus Strava Year in Sport 2026.",
+          "isPartOf": { "@id": "https://arrazyfathan.com/#website" },
+          "about": { "@id": "https://arrazyfathan.com/#person" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://arrazyfathan.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Sticker Packs",
+              "item": "https://arrazyfathan.com/packs/"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <!-- Sync 9-color cutting mat palette from sessionStorage before first paint -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var sessionMat = sessionStorage.getItem('arrazy-mat');
+        if (/^(black|gray|maroon|blue|orange|pink|green|sand|espresso)$/.test(sessionMat || '')) {
+          root.setAttribute('data-mat', sessionMat);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Analytics (Umami Cloud — cookieless, production domains only) -->
+  <script
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id="642bab64-ff45-491c-8187-b596d1167ee1"
+    data-domains="arrazyfathan.com,www.arrazyfathan.com"
+  ></script>
+</head>
+<body>
+  <div id="stage" class="packed" data-default-pack="apps" data-pack-theme="apps">
+    <!-- Crisp Dynamic SVG Cutting Mat -->
+    <svg id="mat" aria-hidden="true"></svg>
+
+    <!-- Lightweight Top-Center Pack Switcher Pill (visible in both sealed & opened states) -->
+    <nav class="pack-switcher" id="pack-switcher" role="tablist" aria-label="Choose collector sticker pack">
+      <button type="button" class="pack-sw-btn" role="tab" aria-selected="true" data-pack-id="apps">
+        <span class="pack-sw-dot pack-sw-dot--apps" aria-hidden="true"></span>
+        <span>01 &middot; Apps</span>
+      </button>
+      <button type="button" class="pack-sw-btn" role="tab" aria-selected="false" data-pack-id="cycling">
+        <span class="pack-sw-dot pack-sw-dot--cycling" aria-hidden="true"></span>
+        <span>02 &middot; Year in Sport</span>
+      </button>
+    </nav>
+
+    <!-- Physical Sticker Pack Rig (pouch shadow + back + stickers inside + cellophane front + cardboard top) -->
+    <div id="rig" class="sway">
+      <!-- Split Shadow Layer -->
+      <div class="pk pk-shadow" aria-hidden="true">
+        <span class="sh-top"><b></b></span>
+        <span class="sh-bag"></span>
+      </div>
+
+      <!-- Translucent Cellophane Bag Back -->
+      <div class="pk pk-back" aria-hidden="true"></div>
+
+      <!-- Stickers are injected here dynamically (between pk-back z:2 and pk-front z:40) -->
+
+      <!-- Translucent Cellophane Bag Front + Sliding Gloss + Cardboard Seam Shadow + Heat-Seal Crimp -->
+      <div class="pk pk-front" id="pk-front" aria-hidden="true">
+        <div class="film"></div>
+        <div class="bag-seam"></div>
+        <div class="seal"></div>
+      </div>
+
+      <!-- Cardboard Hang-Header + Perforated Jagged Tear Seam + Rear Face -->
+      <div class="pk pk-top" id="pk-top">
+        <!-- Front Face of Cardboard Header -->
+        <div class="top-front">
+          <div class="top-shape">
+            <div class="top-film" aria-hidden="true"></div>
+            <div class="cardwrap">
+              <div class="card">
+                <span class="staple l" aria-hidden="true"></span>
+                <span class="staple r" aria-hidden="true"></span>
+                <div class="card-top">
+                  <span class="kicker" id="pack-kicker">AR RAZY &middot; MOBILE</span>
+                  <span class="no-pill" id="pack-pill">NO. 01</span>
+                </div>
+                <div class="card-mid">
+                  <h1 class="pack-title" id="pack-logo-slot" aria-label="Apps and Products by Ar Razy"></h1>
+                  <div class="burst" aria-label="12 pieces">
+                    <svg class="burst-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <span class="burst-txt">
+                      <strong>12</strong>
+                      <em>PCS</em>
+                    </span>
+                  </div>
+                </div>
+                <div class="band">
+                  <span class="bars" aria-hidden="true"></span>
+                  <span class="band-copy" id="pack-band-copy">Android &middot; iOS &middot; Flutter &middot; KMP</span>
+                </div>
+                <i class="curl" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Protruding Tear Pull Tab (outside --above clip so 100% unclipped) -->
+          <span class="tab" aria-hidden="true">TEAR &rarr;</span>
+        </div>
+
+        <!-- Rear Folded Face of Cardboard Header (visible during tear fold) -->
+        <div class="top-backwrap" aria-hidden="true">
+          <div class="top-back">
+            <div class="top-shape">
+              <div class="top-film top-film-rear" aria-hidden="true"></div>
+              <div class="cardwrap">
+                <div class="card rear">
+                  <span class="staple-back l"></span>
+                  <span class="staple-back r"></span>
+                  <span class="rear-note" id="pack-rear-note">Built to ship.</span>
+                  <i class="curl" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+            <span class="tab tab-rear" aria-hidden="true">TEAR &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sealed Pouch Body Grab Target for Spring-Damper Shake Physics -->
+      <div
+        id="bag-shake"
+        aria-hidden="true"
+        title="Shake the sealed pack"
+      ></div>
+
+      <!-- Interactive Tear Tab Hit Target (Sealed State) -->
+      <button
+        type="button"
+        id="hit"
+        aria-label="Pull the tab across to tear open the sticker pack"
+        title="Pull across or click to tear open"
+      ></button>
+
+      <!-- Clickable Empty Torn Bag Reseal Trigger (Open State, Bottom-Right) -->
+      <button
+        type="button"
+        id="repack"
+        aria-label="Put the stickers back in the pack"
+        title="Put the stickers back in the pack"
+      ></button>
+
+      <!-- Clickable Torn Top-Left Header Reseal Trigger (Open State, Top-Left) -->
+      <button
+        type="button"
+        id="repack-top"
+        aria-label="Put the stickers back in the pack"
+        title="Put the stickers back in the pack"
+      ></button>
+    </div>
+
+    <!-- Top-Right Utility Pills: Context Back Link + 9-Color Mat Swatcher -->
+    <div class="top-right-hud">
+      <a href="/" id="home" class="hud-btn" aria-label="Back to Home page">
+        <span aria-hidden="true">&larr;</span>
+        <span id="home-label">home</span>
+      </a>
+
+      <div class="mat-control" id="mat-control">
+        <button
+          type="button"
+          id="mat-btn"
+          class="hud-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mat-popover"
+          aria-label="Choose cutting mat color"
+          title="Switch cutting mat color"
+        >
+          <span class="mat-dot" id="mat-dot" aria-hidden="true"></span>
+          <span>Mat</span>
+        </button>
+
+        <div
+          class="mat-popover"
+          id="mat-popover"
+          role="dialog"
+          aria-label="Cutting mat colors"
+          hidden
+        >
+          <div class="mat-pop-head">
+            <span class="mat-pop-kicker">CUTTING MAT</span>
+            <span class="mat-pop-name" id="mat-pop-name">Classic Green</span>
+          </div>
+          <div class="mat-swatches" role="group" aria-label="Cutting mat palette">
+            <button type="button" class="mat-sw" data-mat-color="green" data-mat-label="Classic Green" aria-label="Classic Green" aria-pressed="true" style="--sw: #095848"></button>
+            <button type="button" class="mat-sw" data-mat-color="black" data-mat-label="Obsidian Black" aria-label="Obsidian Black" aria-pressed="false" style="--sw: #121315"></button>
+            <button type="button" class="mat-sw" data-mat-color="gray" data-mat-label="Graphite Gray" aria-label="Graphite Gray" aria-pressed="false" style="--sw: #5A5A5A"></button>
+            <button type="button" class="mat-sw" data-mat-color="maroon" data-mat-label="Crimson Maroon" aria-label="Crimson Maroon" aria-pressed="false" style="--sw: #4A0404"></button>
+            <button type="button" class="mat-sw" data-mat-color="blue" data-mat-label="Cobalt Blue" aria-label="Cobalt Blue" aria-pressed="false" style="--sw: #002F9E"></button>
+            <button type="button" class="mat-sw" data-mat-color="orange" data-mat-label="Signal Orange" aria-label="Signal Orange" aria-pressed="false" style="--sw: #FF3F0A"></button>
+            <button type="button" class="mat-sw" data-mat-color="pink" data-mat-label="Rose Pink" aria-label="Rose Pink" aria-pressed="false" style="--sw: #CA6395"></button>
+            <button type="button" class="mat-sw" data-mat-color="sand" data-mat-label="Kraft Sand" aria-label="Kraft Sand" aria-pressed="false" style="--sw: #D6C9B2"></button>
+            <button type="button" class="mat-sw" data-mat-color="espresso" data-mat-label="Espresso" aria-label="Espresso" aria-pressed="false" style="--sw: #3A241A"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Center Contextual Hint -->
+    <p class="hint packed-only" aria-live="polite">Pull the tab across to open it</p>
+    <p class="hint opened-only" aria-live="polite">Pick one up &middot; or drag to arrange</p>
+
+    <!-- Bottom-Left Compact Progress & Tidy Controls -->
+    <div id="by" class="corner">
+      <span id="seen-count" class="seen-count opened-only">0 / 12</span>
+      <button type="button" id="tidy-btn" class="tidy-link opened-only" aria-pressed="false" title="Toggle tidy grid / scatter">Tidy</button>
+    </div>
+
+    <!-- Bottom-Right Sound Toggle -->
+    <button type="button" id="sound" class="corner" aria-pressed="true" aria-label="Toggle UI sound effects">
+      <svg class="s-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="s-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </svg>
+      <span id="sound-txt">Sound on</span>
+    </button>
+
+    <!-- Solid/Translucent Mat-Tinted Scrim -->
+    <div id="scrim" aria-hidden="true"></div>
+
+    <!-- 2-Panel Perforated Collector Card Overlay (focused sticker FLIPs onto .tag-slot!) -->
+    <div id="info" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+      <div class="tagwrap" id="tagwrap">
+        <article class="tag" id="tag">
+          <!-- Left Panel: Mottled Accent Tint, Halftone Dots, Big Index, PEEL HERE, Dashed Sticker Landing Spot -->
+          <div class="tag-slot" id="tag-slot">
+            <span class="peel" aria-hidden="true">PEEL HERE</span>
+            <div class="place" id="tag-place" aria-hidden="true"></div>
+            <span class="big" id="tag-big" aria-hidden="true">01</span>
+          </div>
+
+          <!-- Right Panel: Collector Backing Metadata, Stats, Optional RARE Chart & Footer -->
+          <div class="tag-main">
+            <div class="tag-top">
+              <span class="chip" id="tag-chip"></span>
+              <span class="chip st" id="tag-rarity" hidden></span>
+              <span class="no" id="tag-no"></span>
+            </div>
+
+            <div class="tag-body">
+              <h2 id="info-title"></h2>
+              <p class="line" id="tag-line"></p>
+              <p class="story" id="tag-story"></p>
+
+              <!-- Compact Stat Grid -->
+              <div class="tag-stats" id="tag-stats"></div>
+
+              <!-- Interactive Monthly Breakdown (shown on Cycling RARE Days/Hours cards) -->
+              <div class="tag-chart-wrap" id="tag-chart-wrap" hidden>
+                <div class="tag-chart-head">
+                  <span class="tag-chart-title" id="tag-chart-title">MONTHLY BREAKDOWN</span>
+                  <span class="tag-chart-readout" id="tag-chart-readout" aria-live="polite"></span>
+                </div>
+                <div class="tag-chart-body" id="tag-chart-body"></div>
+              </div>
+
+              <div class="go" id="tag-go" hidden>
+                <a href="#" id="tag-link">
+                  <span id="tag-link-txt"></span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="tag-foot">
+              <div class="foot-left">
+                <span class="bars" aria-hidden="true"></span>
+                <span class="by" id="tag-foot-by">APPS &amp; PRODUCTS &middot; AR RAZY</span>
+              </div>
+              <div class="foot-right">
+                <button type="button" class="step-btn" id="prev-card" aria-label="Previous sticker" title="Previous (Left Arrow)">&larr;</button>
+                <button type="button" class="step-btn" id="next-card" aria-label="Next sticker" title="Next (Right Arrow)">&rarr;</button>
+                <button type="button" id="down">
+                  <span>Put it down</span>
+                  <kbd>ESC</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Micro Toast -->
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/js/year-in-sport.js?v=15"></script>
+</body>
+</html>

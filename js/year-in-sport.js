@@ -18,7 +18,13 @@ import {
   sfxShine,
 } from './sound.js?v=8';
 import { initAnalytics, trackEvent } from './analytics.js?v=1';
-import { STICKER_ART, MINI_ART } from './year-in-sport-art.js?v=5';
+import { STICKER_ART as YIS_STICKER_ART, MINI_ART as YIS_MINI_ART } from './year-in-sport-art.js?v=5';
+import {
+  APPS_STICKER_ART,
+  APPS_MINI_ART,
+  APPS_MINI_LAYOUT,
+  APPS_PACK_LOGO_SVG,
+} from './apps-pack-art.js?v=2';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');
@@ -51,6 +57,16 @@ const soundTxt = document.getElementById('sound-txt');
 const seenCountEl = document.getElementById('seen-count');
 const tidyBtn = document.getElementById('tidy-btn');
 const scrimEl = document.getElementById('scrim');
+
+const homeLinkEl = document.getElementById('home');
+const homeLabelEl = document.getElementById('home-label');
+const packSwBtns = Array.from(document.querySelectorAll('.pack-sw-btn'));
+const packKickerEl = document.getElementById('pack-kicker');
+const packPillEl = document.getElementById('pack-pill');
+const packLogoSlotEl = document.getElementById('pack-logo-slot');
+const packBandCopyEl = document.getElementById('pack-band-copy');
+const packRearNoteEl = document.getElementById('pack-rear-note');
+const tagFootByEl = document.getElementById('tag-foot-by');
 
 const infoEl = document.getElementById('info');
 const tagWrapEl = document.getElementById('tagwrap');
@@ -87,24 +103,72 @@ const MAT_PALETTES = {
   espresso: { label: 'Espresso',       hex: '#362117' },
 };
 
-const POS_KEY = 'arrazy-yis-pos-v3';
-const SEEN_KEY = 'arrazy-yis-seen-v3';
 const ASPECT = 1.46;
 const PACK_ROT = -5;
 const OPEN_AT = 0.90;
 const PEEL_AT = 0.85;
 
-const MINI_LAYOUT = [
+const YIS_MINI_LAYOUT = [
   { key: 'coffee',     wide: [26, 38, -11],  narrow: [35, 30, -11] },
   { key: 'streakWord', wide: [49, 39, -5],   narrow: [65, 29, -5] },
   { key: 'sparkle',    wide: [72, 41, 9],    narrow: [34, 49, 9] },
   { key: 'soloTag',    wide: [26, 66, 6],    narrow: [66, 49, 6] },
   { key: 'kudos',      wide: [51, 66, -10],  narrow: [35, 69, -10] },
   { key: 'climb',      wide: [74, 65, 8],    narrow: [66, 69, 8] },
-  { key: 'coffeeSeal', wide: [50, 9.5, -5],  narrow: [50, 11, -5] },
+  { key: 'coffeeSeal', wide: [50, 15, -5],   narrow: [50, 14, -5] },
   { key: 'strava',     wide: [73, 12, 11],   narrow: [76, 13, 11] },
   { key: 'yisLogo',    wide: [28, 12, -4],   narrow: [28, 13, -4] },
 ];
+
+const PACK_REGISTRY = {
+  apps: {
+    id: 'apps',
+    pageTitle: 'Apps & Products Pack — Ar Razy Fathan Rabbani',
+    dataUrl: '/assets/packs/apps.json?v=2',
+    posKey: 'arrazy-pack-apps-pos-v1',
+    seenKey: 'arrazy-pack-apps-seen-v1',
+    kicker: 'AR RAZY · MOBILE',
+    pill: 'NO. 01',
+    band: 'Android · iOS · Flutter · KMP',
+    rearNote: 'Built to ship.',
+    footBy: 'APPS & PRODUCTS · AR RAZY',
+    matWatermark: 'CUTTING MAT  ·  A3  ·  45 × 30 CM  ·  APPS & PRODUCTS',
+    logoSvg: APPS_PACK_LOGO_SVG,
+    art: APPS_STICKER_ART,
+    miniArt: APPS_MINI_ART,
+    miniLayout: APPS_MINI_LAYOUT,
+    toastComplete: 'All 12 Apps & Products stickers inspected!',
+    defaultBackHref: '/',
+    defaultBackLabel: 'home',
+  },
+  cycling: {
+    id: 'cycling',
+    pageTitle: 'Year in Sport 2026 — Ar Razy Fathan Rabbani',
+    dataUrl: '/assets/year-in-sport/data.json?v=3',
+    posKey: 'arrazy-yis-pos-v3',
+    seenKey: 'arrazy-yis-seen-v3',
+    kicker: 'STRAVA · AR RAZY',
+    pill: 'NO. 26',
+    band: '3,554 km · Solo Raya 2026',
+    rearNote: 'Thanks for riding.',
+    footBy: 'YEAR IN SPORT · 2026',
+    matWatermark: 'CUTTING MAT  ·  A3  ·  45 × 30 CM  ·  YEAR IN SPORT 2026',
+    logoSvg: YIS_MINI_ART.yisLogo ? YIS_MINI_ART.yisLogo.front : '',
+    art: YIS_STICKER_ART,
+    miniArt: YIS_MINI_ART,
+    miniLayout: YIS_MINI_LAYOUT,
+    toastComplete: 'All 12 Year in Sport 2026 stickers inspected!',
+    defaultBackHref: '/cycling/',
+    defaultBackLabel: 'cycling',
+  },
+};
+
+let activePackId = stage.dataset.defaultPack === 'apps' ? 'apps' : 'cycling';
+const packDataCache = {};
+
+function getPack() {
+  return PACK_REGISTRY[activePackId] || PACK_REGISTRY.cycling;
+}
 
 // Normalized [u, v, sizeFrac, rot] packed positions safely inside the sealed cellophane pouch
 const PACKED_SLOTS = [
@@ -223,11 +287,41 @@ function showToast(msg) {
 /* ==========================================================================
    1. Dynamic Crisp SVG Cutting Mat & 32-Point Starburst
    ========================================================================== */
-function drawStarburst() {
-  const logoSlot = document.getElementById('pack-logo-slot');
-  if (logoSlot && MINI_ART.yisLogo) {
-    logoSlot.innerHTML = MINI_ART.yisLogo.front;
+function applyPackChrome() {
+  const pack = getPack();
+  stage.dataset.packTheme = pack.id;
+  document.title = pack.pageTitle;
+  if (packKickerEl) packKickerEl.textContent = pack.kicker;
+  if (packPillEl) packPillEl.textContent = pack.pill;
+  if (packLogoSlotEl && pack.logoSvg) packLogoSlotEl.innerHTML = pack.logoSvg;
+  if (packBandCopyEl) packBandCopyEl.textContent = pack.band;
+  if (packRearNoteEl) packRearNoteEl.textContent = pack.rearNote;
+  if (tagFootByEl) tagFootByEl.textContent = pack.footBy;
+  packSwBtns.forEach((btn) => {
+    btn.setAttribute('aria-selected', String(btn.dataset.packId === pack.id));
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const from = params.get('from');
+  if (homeLinkEl && homeLabelEl) {
+    if (from === 'home') {
+      homeLinkEl.href = '/';
+      homeLabelEl.textContent = 'home';
+      homeLinkEl.setAttribute('aria-label', 'Back to Home page');
+    } else if (from === 'cycling') {
+      homeLinkEl.href = '/cycling/';
+      homeLabelEl.textContent = 'cycling';
+      homeLinkEl.setAttribute('aria-label', 'Back to Cycling page');
+    } else {
+      homeLinkEl.href = pack.defaultBackHref;
+      homeLabelEl.textContent = pack.defaultBackLabel;
+      homeLinkEl.setAttribute('aria-label', `Back to ${pack.defaultBackLabel} page`);
+    }
   }
+}
+
+function drawStarburst() {
+  applyPackChrome();
   const svg = pkTop.querySelector('.burst-svg');
   if (!svg) return;
   const pts = [];
@@ -337,7 +431,7 @@ function drawMat() {
     <g fill="currentColor" fill-opacity="0.72" font-family="var(--mono)" font-size="8.5" font-weight="700">
       ${nums.join('')}
     </g>
-    ${isNarrow ? '' : `<text x="${w / 2}" y="${h - 16}" text-anchor="middle" fill="currentColor" fill-opacity="0.50" font-family="var(--mono)" font-size="9.5" font-weight="700" letter-spacing="2.4">CUTTING MAT  ·  A3  ·  45 × 30 CM  ·  YEAR IN SPORT 2026</text>`}
+    ${isNarrow ? '' : `<text x="${w / 2}" y="${h - 16}" text-anchor="middle" fill="currentColor" fill-opacity="0.50" font-family="var(--mono)" font-size="9.5" font-weight="700" letter-spacing="2.4">${getPack().matWatermark}</text>`}
   `;
 }
 
@@ -418,10 +512,10 @@ function reachOf(el, n) {
   const s = el._s || 130;
   if (el._isFree) return s * 0.56;
   if (el._isMini) {
-    if (el._miniKey === 'soloTag') {
+    if (el._miniKey === 'soloTag' || el._miniKey === 'stackTag') {
       return s * (Math.abs(n.x) * 0.48 + Math.abs(n.y) * 0.30);
     }
-    if (el._miniKey === 'yisLogo') {
+    if (el._miniKey === 'yisLogo' || el._miniKey === 'appsLogo') {
       return s * (Math.abs(n.x) * 0.49 + Math.abs(n.y) * 0.35);
     }
     return s * 0.50;
@@ -1559,7 +1653,7 @@ function renderCardChart(chart) {
 }
 
 function populateCardInfo(item, idx) {
-  const art = STICKER_ART[item.id] || {};
+  const art = getPack().art[item.id] || {};
   const ac = art.accent || '#FC4C02';
   tagWrapEl.style.setProperty('--ac', ac);
   tagPlaceEl.className = art.shape === 'free' ? 'place free-place' : 'place';
@@ -2159,10 +2253,11 @@ function buildStickers() {
   stickerEls = [];
 
   const insertBeforeNode = pkFront;
+  const pack = getPack();
 
   // 12 Main Custom SVG Collector Stickers
   items.forEach((item, idx) => {
-    const art = STICKER_ART[item.id];
+    const art = pack.art[item.id];
     if (!art) return;
 
     const btn = document.createElement('button');
@@ -2216,9 +2311,9 @@ function buildStickers() {
     pieces.push(btn);
   });
 
-  // 7 Ambient Custom SVG Mini & Word Stickers (also 100% peel-off draggable!)
-  MINI_LAYOUT.forEach((ml, idx) => {
-    const art = MINI_ART[ml.key];
+  // 9 Ambient Custom SVG Mini & Word Stickers (also 100% peel-off draggable!)
+  pack.miniLayout.forEach((ml, idx) => {
+    const art = pack.miniArt[ml.key];
     if (!art) return;
 
     const span = document.createElement('span');
@@ -2257,20 +2352,23 @@ function buildStickers() {
    9. 9-Color Mat Swatcher, Sound Toggle, Tidy Toggle & Storage
    ========================================================================== */
 function loadSavedState() {
+  const pack = getPack();
+  customPos = {};
+  seenIds = new Set();
   try {
-    const rawPos = sessionStorage.getItem(POS_KEY);
+    const rawPos = sessionStorage.getItem(pack.posKey);
     if (rawPos) customPos = JSON.parse(rawPos) || {};
-    const rawSeen = sessionStorage.getItem(SEEN_KEY);
+    const rawSeen = sessionStorage.getItem(pack.seenKey);
     if (rawSeen) (JSON.parse(rawSeen) || []).forEach((id) => seenIds.add(id));
   } catch (_) {}
 }
 
 function savePositions() {
-  try { sessionStorage.setItem(POS_KEY, JSON.stringify(customPos)); } catch (_) {}
+  try { sessionStorage.setItem(getPack().posKey, JSON.stringify(customPos)); } catch (_) {}
 }
 
 function saveSeen() {
-  try { sessionStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(seenIds))); } catch (_) {}
+  try { sessionStorage.setItem(getPack().seenKey, JSON.stringify(Array.from(seenIds))); } catch (_) {}
 }
 
 function updateSeenUI(celebrate = false) {
@@ -2279,10 +2377,94 @@ function updateSeenUI(celebrate = false) {
   if (seenCountEl) seenCountEl.textContent = `${count} / ${total}`;
   if (celebrate && count === total) {
     playSuccess();
-    showToast('All 12 Year in Sport 2026 stickers inspected!');
-    trackEvent('yis-complete-12');
+    showToast(getPack().toastComplete);
+    trackEvent('yis-complete-12', { pack: activePackId });
   }
 }
+
+async function loadPackItems(packId) {
+  if (packDataCache[packId]) return packDataCache[packId];
+  const cfg = PACK_REGISTRY[packId];
+  const res = await fetch(cfg.dataUrl, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const list = Array.isArray(data.items) ? data.items : [];
+  packDataCache[packId] = list;
+  return list;
+}
+
+let switchingPack = false;
+async function switchPack(nextPackId) {
+  if (!PACK_REGISTRY[nextPackId] || nextPackId === activePackId || switchingPack) return;
+  switchingPack = true;
+  if (focusedEl) unfocusSticker();
+  closeMatPopover(true);
+
+  try {
+    const nextItems = await loadPackItems(nextPackId);
+    activePackId = nextPackId;
+    items = nextItems;
+    isTidy = false;
+    if (tidyBtn) {
+      tidyBtn.setAttribute('aria-pressed', 'false');
+      tidyBtn.textContent = 'Tidy';
+    }
+
+    loadSavedState();
+    applyPackChrome();
+    drawMat();
+    buildStickers();
+    layout();
+    updateSeenUI(false);
+
+    try {
+      const url = new URL(window.location.href);
+      if (url.pathname.includes('/packs')) {
+        url.searchParams.set('pack', nextPackId);
+        history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } catch (_) {}
+
+    sfxCrinkle(3);
+    if (state === 'opened' && !prefersReducedMotion()) {
+      const cx = W / 2;
+      const cy = H * 0.46;
+      pieces.forEach((el, i) => {
+        const from = { cx, cy, w: 60, h: 60, t: rnd(-28, 28) };
+        fly(el, from, {
+          duration: 520 + rnd(0, 120),
+          delay: i * 16,
+          easing: 'cubic-bezier(0.22, 0.9, 0.28, 1)',
+          spin: rnd(-22, 22),
+          hop: rnd(14, 38),
+          onLand: i === pieces.length - 1 ? () => sfxSlap(1.05, 0.7) : null,
+        });
+      });
+    } else if (state === 'packed' && !prefersReducedMotion()) {
+      rig.animate(
+        [
+          { transform: 'scale(0.94) translateY(14px)', opacity: 0.7 },
+          { transform: 'scale(1.02) translateY(-4px)', opacity: 1, offset: 0.65 },
+          { transform: 'scale(1) translateY(0)', opacity: 1 },
+        ],
+        { duration: 360, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+      );
+    }
+
+    trackEvent('yis-switch-pack', { pack: nextPackId });
+  } catch (err) {
+    console.error('Failed to switch pack:', err);
+  } finally {
+    switchingPack = false;
+  }
+}
+
+packSwBtns.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    switchPack(btn.dataset.packId);
+  });
+});
 
 let matPopoverOpen = false;
 let matCloseTimer = null;
@@ -2411,6 +2593,13 @@ window.addEventListener('resize', () => {
    ========================================================================== */
 async function init() {
   initAnalytics();
+
+  const params = new URLSearchParams(window.location.search);
+  const queryPack = params.get('pack');
+  if (queryPack && PACK_REGISTRY[queryPack]) {
+    activePackId = queryPack;
+  }
+
   loadSavedState();
   syncMatUI();
   syncSoundUI();
@@ -2419,12 +2608,9 @@ async function init() {
   setupTearAndShake();
 
   try {
-    const res = await fetch('/assets/year-in-sport/data.json?v=3', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    items = Array.isArray(data.items) ? data.items : [];
+    items = await loadPackItems(activePackId);
   } catch (err) {
-    console.error('Failed to load Year in Sport data:', err);
+    console.error('Failed to load sticker pack data:', err);
     return;
   }
 
@@ -2432,7 +2618,7 @@ async function init() {
   layout();
   updateSeenUI(false);
 
-  // Auto-tear when arriving via ?from=cycling#open
+  // Auto-tear when arriving via #open
   if (window.location.hash === '#open') {
     setTimeout(() => {
       tearByItself({ auto: true });

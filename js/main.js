@@ -1334,13 +1334,12 @@ function initBackToTop() {
 }
 
 /* Boot */
-const yisTeaser = document.getElementById('yis-pack-teaser');
-if (yisTeaser) {
-  yisTeaser.addEventListener('click', () => {
+document.querySelectorAll('#yis-pack-teaser a').forEach((link) => {
+  link.addEventListener('click', () => {
     playPop(1.06);
-    trackEvent('click-yis-teaser');
+    trackEvent('click-pack-teaser', { href: link.getAttribute('href') });
   });
-}
+});
 
 initAnalytics();
 setupScrollReveal();
