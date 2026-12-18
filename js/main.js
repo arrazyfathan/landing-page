@@ -44,6 +44,8 @@ function markScrollRevealTargets() {
     '.prose > p',
     '.prose > .signature',
     '.prose > .ride-stats',
+    '.yis-teaser-head',
+    '.yis-pack-card',
     '.photo-gallery-head',
     '.watch-gallery',
     '.trophy-head',
@@ -1105,6 +1107,7 @@ function initIconHoverSounds() {
     '.inline-company-ico',
     '.connect-pill',
     '.btn-resume, .btn-strava',
+    '.yis-pack-card',
     '.directory-card--link',
     '#profile-photo-toggle',
     '#back-to-top',
@@ -1331,6 +1334,14 @@ function initBackToTop() {
 }
 
 /* Boot */
+const yisTeaser = document.getElementById('yis-pack-teaser');
+if (yisTeaser) {
+  yisTeaser.addEventListener('click', () => {
+    playPop(1.06);
+    trackEvent('click-yis-teaser');
+  });
+}
+
 initAnalytics();
 setupScrollReveal();
 initMarkers();

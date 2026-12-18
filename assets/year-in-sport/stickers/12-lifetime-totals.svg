@@ -1,0 +1,41 @@
+<svg viewBox="0 0 260 295" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold-sh" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFF08A"/>
+          <stop offset="45%" stop-color="#FFD21F"/>
+          <stop offset="100%" stop-color="#EAB308"/>
+        </linearGradient>
+      </defs>
+      <!-- Crisp Solid White Vinyl Outer Contour -->
+      <g fill="#fff" stroke="#fff" stroke-linejoin="round">
+        <path d="M36 28 H224 Q236 28 236 42 V188 Q236 238 130 276 Q24 238 24 188 V42 Q24 28 36 28 Z" stroke-width="24"/>
+        <path d="M30 62 Q30 82 10 82 Q30 82 30 102 Q30 82 50 82 Q30 82 30 62 Z" stroke-width="14"/>
+        <path d="M236 106 Q236 126 216 126 Q236 126 236 146 Q236 126 256 126 Q236 126 236 106 Z" stroke-width="14"/>
+      </g>
+      <!-- Gold Shield Body -->
+      <path d="M36 28 H224 Q236 28 236 42 V188 Q236 238 130 276 Q24 238 24 188 V42 Q24 28 36 28 Z"
+        fill="url(#gold-sh)" stroke="#17150F" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Diagonal metallic highlight -->
+      <path d="M34 94 L106 28 H148 L34 134 Z" fill="rgba(255,255,255,0.42)"/>
+      <!-- Top Black Pill -->
+      <rect x="64" y="42" width="132" height="26" rx="13" fill="#17150F"/>
+      <text x="130" y="59" text-anchor="middle" font-family="Geist Mono,monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#FFD84D">LIFETIME GOLD</text>
+      <text x="130" y="92" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="19" font-weight="800" fill="#17150F">Ar Razy · Since 2024</text>
+      <!-- Two Gold Stat Boxes -->
+      <rect x="44" y="106" width="172" height="58" rx="14" fill="#FFF2A6" stroke="#17150F" stroke-width="3.8"/>
+      <text x="130" y="126" text-anchor="middle" font-family="Geist Mono,monospace" font-size="9.5" font-weight="700" fill="#524E46">LIFETIME DISTANCE</text>
+      <text x="130" y="155" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="31" font-weight="900" fill="#17150F">5,175 km</text>
+
+      <rect x="44" y="174" width="81" height="48" rx="12" fill="#FFF2A6" stroke="#17150F" stroke-width="3.5"/>
+      <text x="84" y="191" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="700" fill="#524E46">ACTIVITIES</text>
+      <text x="84" y="213" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="21" font-weight="900" fill="#17150F">389</text>
+
+      <rect x="135" y="174" width="81" height="48" rx="12" fill="#FFF2A6" stroke="#17150F" stroke-width="3.5"/>
+      <text x="175" y="191" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="700" fill="#524E46">ELEVATION</text>
+      <text x="175" y="213" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="19" font-weight="900" fill="#17150F">42.6 km</text>
+
+      <text x="130" y="246" text-anchor="middle" font-family="Geist Mono,monospace" font-size="10.5" font-weight="800" letter-spacing="0.6" fill="#17150F">542 KUDOS GIVEN</text>
+      <!-- Crisp White Sparkles -->
+      <path d="M30 62 Q30 82 10 82 Q30 82 30 102 Q30 82 50 82 Q30 82 30 62 Z" fill="#FFFFFF" stroke="#17150F" stroke-width="3"/>
+      <path d="M236 106 Q236 126 216 126 Q236 126 236 146 Q236 126 256 126 Q236 126 236 106 Z" fill="#FFFFFF" stroke="#17150F" stroke-width="3"/>
+    </svg>

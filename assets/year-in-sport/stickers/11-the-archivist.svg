@@ -1,0 +1,22 @@
+<svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="272" height="272" rx="74" fill="#ffffff"/><clipPath id="sq-11-the-archivist"><rect x="20" y="20" width="240" height="240" rx="55"/></clipPath><g transform="translate(20 20)" clip-path="url(#sq-11-the-archivist)">
+      <rect width="240" height="240" fill="#FC4C02"/>
+      <rect x="14" y="14" width="212" height="148" rx="22" fill="#FFFFFF" stroke="#17150F" stroke-width="3.5"/>
+      <!-- Geometric Shutter Aperture Square -->
+      <g transform="translate(66 30)">
+        <rect x="0" y="0" width="108" height="108" rx="12" fill="#FFFFFF" stroke="#17150F" stroke-width="3.5"/>
+        <clipPath id="arch-clip"><rect x="2" y="2" width="104" height="104" rx="10"/></clipPath>
+        <g clip-path="url(#arch-clip)">
+          <polygon points="0,0 60,0 0,60" fill="#E9D5FF"/>
+          <polygon points="108,108 48,108 108,48" fill="#E9D5FF"/>
+          <line x1="0" y1="60" x2="60" y2="0" stroke="#17150F" stroke-width="3.5"/>
+          <line x1="48" y1="108" x2="108" y2="48" stroke="#17150F" stroke-width="3.5"/>
+          <line x1="48" y1="0" x2="108" y2="60" stroke="#17150F" stroke-width="3.5"/>
+          <line x1="0" y1="48" x2="60" y2="108" stroke="#17150F" stroke-width="3.5"/>
+        </g>
+        <circle cx="54" cy="54" r="19" fill="#FC4C02" stroke="#17150F" stroke-width="3.5"/>
+      </g>
+      <!-- Pill Title -->
+      <rect x="22" y="142" width="166" height="44" rx="22" fill="#FFFFFF" stroke="#17150F" stroke-width="4"/>
+      <text x="105" y="171" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="24" font-weight="900" fill="#17150F">The Archivist</text>
+      <text x="120" y="216" text-anchor="middle" font-family="Geist Mono,monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#17150F">EVERY MEMORY MATTERS</text>
+    </g><rect x="20" y="20" width="240" height="240" rx="55" fill="none" stroke="#17150F" stroke-width="3.5"/></svg>

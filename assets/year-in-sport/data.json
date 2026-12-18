@@ -1,0 +1,390 @@
+{
+  "year": 2026,
+  "athlete": "Ar Razy Fathan Rabbani",
+  "stravaUrl": "https://www.strava.com/athletes/45137448",
+  "pack": {
+    "badge": "12 PCS",
+    "title": "YEAR IN SPORT",
+    "subtitle": "2026 SEASON PACK · SURAKARTA, ID",
+    "code": "STRV-2026-ARZ"
+  },
+  "miniStickers": [
+    {
+      "id": "mini-coffee",
+      "type": "icon",
+      "src": "/assets/icons/cycling/iced-coffee.svg",
+      "alt": "Iced coffee",
+      "posDesktop": { "x": 26, "y": 39 },
+      "posTablet": { "x": 35, "y": 31 },
+      "rot": -11
+    },
+    {
+      "id": "mini-streak",
+      "type": "pill",
+      "text": "79W STREAK",
+      "tone": "orange",
+      "posDesktop": { "x": 50, "y": 40 },
+      "posTablet": { "x": 65, "y": 30 },
+      "rot": 4.5
+    },
+    {
+      "id": "mini-bike",
+      "type": "icon",
+      "src": "/assets/icons/cycling/bicycle.svg",
+      "alt": "United Miami 2.0",
+      "posDesktop": { "x": 73, "y": 39 },
+      "posTablet": { "x": 34, "y": 51 },
+      "rot": 8
+    },
+    {
+      "id": "mini-solo",
+      "type": "pill",
+      "text": "SOLO RAYA",
+      "tone": "yellow",
+      "posDesktop": { "x": 27, "y": 68 },
+      "posTablet": { "x": 66, "y": 51 },
+      "rot": -5.5
+    },
+    {
+      "id": "mini-kudos",
+      "type": "icon",
+      "src": "/assets/icons/cycling/kudos.svg",
+      "alt": "Strava Kudos",
+      "posDesktop": { "x": 51, "y": 67 },
+      "posTablet": { "x": 35, "y": 71 },
+      "rot": -9
+    },
+    {
+      "id": "mini-fire",
+      "type": "icon",
+      "src": "/assets/icons/cycling/fire-streak.svg",
+      "alt": "Active streak",
+      "posDesktop": { "x": 74, "y": 66 },
+      "posTablet": { "x": 66, "y": 71 },
+      "rot": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "01-overview",
+      "serial": "No. 01 / 12",
+      "category": "Season Snapshot",
+      "rarity": "standard",
+      "title": "2026 Year in Sport",
+      "tagline": "3,554 km and 27,435 m of elevation across 214 active days — a breakout year on two wheels.",
+      "story": "Every stat jumped sharply over 2025: 528% more distance, 455% more climbing, and 163% more moving time around Surakarta, Tawangsari, Bulu, and Wonogiri.",
+      "stats": [
+        { "label": "Total Distance", "value": "3,554 km", "delta": "+528% vs 2025" },
+        { "label": "Total Elevation", "value": "27,435 m", "delta": "+455% vs 2025" },
+        { "label": "Active Days", "value": "214 days", "delta": "+130% vs 2025" },
+        { "label": "Moving Time", "value": "242 hrs", "delta": "+163% vs 2025" }
+      ],
+      "stickerImage": "/assets/year-in-sport/01-overview-sticker.webp",
+      "stickerW": 305,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/01-overview-card.webp",
+      "cardW": 666,
+      "cardH": 960,
+      "link": { "label": "View Strava Profile", "href": "https://www.strava.com/athletes/45137448", "external": true },
+      "posDesktop": { "x": 15, "y": 25 },
+      "posTablet": { "x": 20, "y": 21 },
+      "rot": -4.5
+    },
+    {
+      "id": "02-top-7",
+      "serial": "No. 02 / 12",
+      "category": "Global Rank",
+      "rarity": "rare",
+      "rarityLabel": "RARE · TOP 7%",
+      "title": "Top 7% Ride Distance",
+      "tagline": "Ranked in the top 7% of cyclists on Strava globally for yearly riding distance.",
+      "story": "No grand tours or peloton trains — just showing up five mornings a week on a United Miami 2.0 and stacking steady Solo Raya kilometers until they crossed 3,136+ km.",
+      "stats": [
+        { "label": "Global Percentile", "value": "Top 7%" },
+        { "label": "Qualified Distance", "value": "3,136 km" },
+        { "label": "Primary Bike", "value": "United Miami 2.0" }
+      ],
+      "stickerImage": "/assets/year-in-sport/02-top-7-sticker.webp",
+      "stickerW": 340,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/02-top-7-card.webp",
+      "cardW": 743,
+      "cardH": 960,
+      "link": { "label": "Follow on Strava", "href": "https://www.strava.com/athletes/45137448", "external": true },
+      "posDesktop": { "x": 38, "y": 23 },
+      "posTablet": { "x": 50, "y": 20 },
+      "rot": 3.2
+    },
+    {
+      "id": "04-days-active",
+      "serial": "No. 03 / 12",
+      "category": "Consistency",
+      "rarity": "rare",
+      "rarityLabel": "RARE · 214 DAYS",
+      "title": "Total Days Active",
+      "tagline": "214 active days logged across all 12 months — peaking with 25 active days in July.",
+      "story": "After a quieter Ramadan & spring stretch in March–April, summer rhythm locked in hard: June (24), July (25), and August (23) turned daily movement into pure muscle memory.",
+      "stats": [
+        { "label": "Total Active Days", "value": "214 / 365" },
+        { "label": "Peak Month", "value": "July (25 days)" },
+        { "label": "Monthly Average", "value": "17.8 days" }
+      ],
+      "interactiveChart": {
+        "type": "rings",
+        "total": "214",
+        "unit": "days",
+        "months": [
+          { "m": "JAN", "val": 17, "max": 31 },
+          { "m": "FEB", "val": 12, "max": 28 },
+          { "m": "MAR", "val": 8,  "max": 31 },
+          { "m": "APR", "val": 10, "max": 30 },
+          { "m": "MAY", "val": 17, "max": 31 },
+          { "m": "JUN", "val": 24, "max": 30 },
+          { "m": "JUL", "val": 25, "max": 31 },
+          { "m": "AUG", "val": 23, "max": 31 },
+          { "m": "SEP", "val": 20, "max": 30 },
+          { "m": "OCT", "val": 22, "max": 31 },
+          { "m": "NOV", "val": 21, "max": 30 },
+          { "m": "DEC", "val": 15, "max": 31 }
+        ]
+      },
+      "stickerImage": "/assets/year-in-sport/04-days-active-sticker.webp",
+      "stickerW": 296,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/04-days-active-card.webp",
+      "cardW": 645,
+      "cardH": 960,
+      "posDesktop": { "x": 62, "y": 24 },
+      "posTablet": { "x": 80, "y": 21 },
+      "rot": -3.5
+    },
+    {
+      "id": "05-hours-active",
+      "serial": "No. 04 / 12",
+      "category": "Volume",
+      "rarity": "rare",
+      "rarityLabel": "RARE · 242 HRS",
+      "title": "Total Hours Active",
+      "tagline": "242 moving hours outdoors — over 10 full days spent on the pedals and pavement.",
+      "story": "Mid-year endurance hit back-to-back 30-hour months in June and July (followed by 29 hours in August), fueled by podcast queues and post-ride iced coffee.",
+      "stats": [
+        { "label": "Total Moving Time", "value": "242 hrs" },
+        { "label": "Peak Months", "value": "Jun & Jul (30h)" },
+        { "label": "YoY Growth", "value": "+163% vs 2025" }
+      ],
+      "interactiveChart": {
+        "type": "bars",
+        "total": "242",
+        "unit": "h",
+        "max": 30,
+        "months": [
+          { "m": "JAN", "val": 18 },
+          { "m": "FEB", "val": 11 },
+          { "m": "MAR", "val": 6 },
+          { "m": "APR", "val": 8 },
+          { "m": "MAY", "val": 17 },
+          { "m": "JUN", "val": 30 },
+          { "m": "JUL", "val": 30 },
+          { "m": "AUG", "val": 29 },
+          { "m": "SEP", "val": 22 },
+          { "m": "OCT", "val": 22 },
+          { "m": "NOV", "val": 24 },
+          { "m": "DEC", "val": 18 }
+        ]
+      },
+      "stickerImage": "/assets/year-in-sport/05-hours-active-sticker.webp",
+      "stickerW": 298,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/05-hours-active-card.webp",
+      "cardW": 650,
+      "cardH": 960,
+      "posDesktop": { "x": 85, "y": 25 },
+      "posTablet": { "x": 20, "y": 41 },
+      "rot": 4.2
+    },
+    {
+      "id": "03-top-sports",
+      "serial": "No. 05 / 12",
+      "category": "Multi-Sport",
+      "rarity": "standard",
+      "title": "Top Sports: Ride Leads",
+      "tagline": "Cycling dominated 89.6% of total yearly distance at 3,184 km, supported by running and walks.",
+      "story": "Two wheels carry the bulk of the calendar, while 286 km of runs and 83.6 km of recovery walks keep the legs fresh on non-bike days.",
+      "stats": [
+        { "label": "Ride", "value": "3,184 km" },
+        { "label": "Run", "value": "286 km" },
+        { "label": "Walk", "value": "83.6 km" },
+        { "label": "Workout", "value": "1 hr" }
+      ],
+      "stickerImage": "/assets/year-in-sport/03-top-sports-sticker.webp",
+      "stickerW": 345,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/03-top-sports-card.webp",
+      "cardW": 590,
+      "cardH": 960,
+      "posDesktop": { "x": 14, "y": 53 },
+      "posTablet": { "x": 50, "y": 41 },
+      "rot": 3.8
+    },
+    {
+      "id": "06-longest-ride",
+      "serial": "No. 06 / 12",
+      "category": "2026 Highlight",
+      "rarity": "standard",
+      "title": "Longest Ride — 51.0 km",
+      "tagline": "Breaking the half-century mark on a single 51.0 km loop out through Solo Raya backroads.",
+      "story": "Long morning miles stretching south past Tawangsari and Bulu — proof that steady cadence beats chasing early surges.",
+      "stats": [
+        { "label": "Longest Single Ride", "value": "51.0 km" },
+        { "label": "Milestone", "value": "Half-Century" }
+      ],
+      "stickerImage": "/assets/year-in-sport/06-longest-ride-sticker.webp",
+      "stickerW": 321,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/06-longest-ride-card.webp",
+      "cardW": 453,
+      "cardH": 621,
+      "posDesktop": { "x": 37, "y": 51 },
+      "posTablet": { "x": 80, "y": 41 },
+      "rot": -4.0
+    },
+    {
+      "id": "07-10-mile-pr",
+      "serial": "No. 07 / 12",
+      "category": "Speed PR",
+      "rarity": "standard",
+      "title": "10 Mile PR — 35:33",
+      "tagline": "Fastest 10-mile effort of 2026 clocked at 35 minutes 33 seconds (~27.2 km/h average).",
+      "story": "Holding a clean, aero rhythm on flat morning tarmac when the traffic is quiet and the wind finally cooperates.",
+      "stats": [
+        { "label": "10 Mile Time", "value": "35:33" },
+        { "label": "Avg Speed", "value": "27.2 km/h" }
+      ],
+      "stickerImage": "/assets/year-in-sport/07-10-mile-pr-sticker.webp",
+      "stickerW": 321,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/07-10-mile-pr-card.webp",
+      "cardW": 453,
+      "cardH": 621,
+      "posDesktop": { "x": 61, "y": 53 },
+      "posTablet": { "x": 20, "y": 61 },
+      "rot": 3.4
+    },
+    {
+      "id": "08-biggest-climb",
+      "serial": "No. 08 / 12",
+      "category": "Climbing PR",
+      "rarity": "standard",
+      "title": "Biggest Climb — 140 m",
+      "tagline": "140 meters of continuous vertical gain on the toughest single pitch of the season.",
+      "story": "Grinding up punchy Wonogiri and Sanggang rollers in the low ring — legs burning, sunrise waiting at the ridge.",
+      "stats": [
+        { "label": "Single Climb Gain", "value": "140 m" },
+        { "label": "Terrain", "value": "Solo Raya Hills" }
+      ],
+      "stickerImage": "/assets/year-in-sport/08-biggest-climb-sticker.webp",
+      "stickerW": 321,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/08-biggest-climb-card.webp",
+      "cardW": 453,
+      "cardH": 621,
+      "posDesktop": { "x": 16, "y": 79 },
+      "posTablet": { "x": 50, "y": 61 },
+      "rot": -3.2
+    },
+    {
+      "id": "09-most-elevation",
+      "serial": "No. 09 / 12",
+      "category": "Climbing PR",
+      "rarity": "standard",
+      "title": "Most Elevation Gain — 393 m",
+      "tagline": "393 meters of total climbing packed into a single hilly outing.",
+      "story": "Stacking back-to-back rollers toward Kunden–Kamal and Tugu Candi Ngreco until the altimeter topped out near 400 meters.",
+      "stats": [
+        { "label": "Single-Ride Gain", "value": "393 m" },
+        { "label": "2026 Total Climb", "value": "27,435 m" }
+      ],
+      "stickerImage": "/assets/year-in-sport/09-most-elevation-sticker.webp",
+      "stickerW": 321,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/09-most-elevation-card.webp",
+      "cardW": 453,
+      "cardH": 621,
+      "posDesktop": { "x": 39, "y": 78 },
+      "posTablet": { "x": 80, "y": 61 },
+      "rot": 4.6
+    },
+    {
+      "id": "10-segment-crowns",
+      "serial": "No. 10 / 12",
+      "category": "Segment Honors",
+      "rarity": "standard",
+      "title": "6 Segment Achievements",
+      "tagline": "6 combined Local Legends, KOMs / Segment Crowns, and Best Efforts earned across 2026.",
+      "story": "From repeating favorite local routes enough times to hold the laurel wreath, to laying down all-out PR efforts on familiar Surakarta roads.",
+      "stats": [
+        { "label": "Total Honors", "value": "6" },
+        { "label": "Includes", "value": "Local Legends · Crowns · PRs" }
+      ],
+      "stickerImage": "/assets/year-in-sport/10-segment-crowns-sticker.webp",
+      "stickerW": 307,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/10-segment-crowns-card.webp",
+      "cardW": 670,
+      "cardH": 960,
+      "link": { "label": "See Segments on Strava", "href": "https://www.strava.com/athletes/45137448", "external": true },
+      "posDesktop": { "x": 62, "y": 79 },
+      "posTablet": { "x": 20, "y": 80 },
+      "rot": -3.8
+    },
+    {
+      "id": "11-the-archivist",
+      "serial": "No. 11 / 12",
+      "category": "Athlete Persona",
+      "rarity": "standard",
+      "title": "The Archivist",
+      "tagline": "\"An activity isn't finished until you've taken a pic. Every memory matters.\"",
+      "story": "Views, rice-field sunrises, roadside stops, and post-ride iced coffee — your Galaxy A54 camera roll worked nearly as hard as your legs did this year.",
+      "stats": [
+        { "label": "Persona Badge", "value": "Every Memory Matters" },
+        { "label": "Road Gallery", "value": "37 Curated Shots" }
+      ],
+      "stickerImage": "/assets/year-in-sport/11-the-archivist-sticker.webp",
+      "stickerW": 270,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/11-the-archivist-card.webp",
+      "cardW": 590,
+      "cardH": 960,
+      "link": { "label": "Open Road Photo Gallery", "href": "/cycling/#ride-photos", "external": false },
+      "posDesktop": { "x": 85, "y": 78 },
+      "posTablet": { "x": 50, "y": 80 },
+      "rot": 2.8
+    },
+    {
+      "id": "12-lifetime-totals",
+      "serial": "Bonus",
+      "category": "Gold Foil · All-Time",
+      "rarity": "gold",
+      "rarityLabel": "GOLD FOIL · LIFETIME",
+      "title": "Ar Razy's Lifetime Totals",
+      "tagline": "389 activities, 5,175 km, 42,613 m climbed, and 542 kudos given since subscribing in 2024.",
+      "story": "More than 16 and a half full days of moving time logged across 4 sports — one ride, one climb, and one shared kudos at a time.",
+      "stats": [
+        { "label": "Activities", "value": "389" },
+        { "label": "Lifetime Time", "value": "16d 13h 40m" },
+        { "label": "Lifetime Distance", "value": "5,175 km" },
+        { "label": "Lifetime Elevation", "value": "42,613 m" }
+      ],
+      "stickerImage": "/assets/year-in-sport/12-lifetime-totals-sticker.webp",
+      "stickerW": 300,
+      "stickerH": 440,
+      "cardImage": "/assets/year-in-sport/12-lifetime-totals-card.webp",
+      "cardW": 654,
+      "cardH": 960,
+      "link": { "label": "Give Kudos on Strava", "href": "https://www.strava.com/athletes/45137448", "external": true },
+      "posDesktop": { "x": 85, "y": 53 },
+      "posTablet": { "x": 80, "y": 80 },
+      "rot": -4.2
+    }
+  ]
+}
