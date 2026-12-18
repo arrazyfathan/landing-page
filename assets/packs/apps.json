@@ -1,0 +1,226 @@
+{
+  "id": "apps",
+  "title": "Apps & Products",
+  "kicker": "AR RAZY · MOBILE",
+  "pill": "NO. 01",
+  "badge": "12 PCS",
+  "band": "Android · iOS · Flutter · KMP",
+  "rearNote": "Built to ship.",
+  "matWatermark": "CUTTING MAT  ·  A3  ·  45 × 30 CM  ·  APPS & PRODUCTS",
+  "items": [
+    {
+      "id": "app-jaklingko",
+      "serial": "No. 01 / 12",
+      "category": "Production · Transit",
+      "rarity": "rare",
+      "rarityLabel": "RARE · PRODUCTION",
+      "title": "JakLingko",
+      "tagline": "Jakarta's integrated public transit super-app connecting MRT, LRT, TransJakarta, and commuter rail.",
+      "story": "Helped engineer mobile commuter flows for one of Indonesia's largest multimodal transit ecosystems — route planning, QR ticketing, and dependable daily reliability under real city network conditions.",
+      "stats": [
+        { "label": "Domain", "value": "Public Transit" },
+        { "label": "Platforms", "value": "Android · iOS" },
+        { "label": "Role", "value": "Mobile Engineer" }
+      ],
+      "link": { "label": "JakLingko on Play Store", "href": "https://play.google.com/store/search?q=JakLingko&c=apps", "external": true },
+      "posDesktop": { "x": 15, "y": 29 },
+      "posTablet": { "x": 20, "y": 21 },
+      "rot": -4.2
+    },
+    {
+      "id": "app-pocketrig",
+      "serial": "No. 02 / 12",
+      "category": "Open Source · DevTool",
+      "rarity": "rare",
+      "rarityLabel": "RARE · DEVTOOL",
+      "title": "PocketRig",
+      "tagline": "Offline 1-tap Android profile switcher turning your daily-driver phone into a clean test rig.",
+      "story": "Built with Kotlin, Jetpack Compose, Clean Architecture, MVI, and Jetpack Glance — switch seamlessly between Pocket Safe (banking-friendly), Desk Rig (ADB/USB), and QA Inspector (on-device VPN throttling).",
+      "stats": [
+        { "label": "Stack", "value": "Kotlin · Compose" },
+        { "label": "Architecture", "value": "Clean · MVI · Glance" },
+        { "label": "License", "value": "Open Source" }
+      ],
+      "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/PocketRig", "external": true },
+      "posDesktop": { "x": 38, "y": 23 },
+      "posTablet": { "x": 50, "y": 20 },
+      "rot": 3.4
+    },
+    {
+      "id": "app-obscurenv",
+      "serial": "No. 03 / 12",
+      "category": "Open Source · Security",
+      "rarity": "rare",
+      "rarityLabel": "RARE · CLI + API",
+      "title": "Obscurenv",
+      "tagline": "Self-hosted, zero-knowledge encrypted .env secret storage with a Go CLI and REST backend.",
+      "story": "Designed so teams and solo builders can sync environment secrets cleanly without trusting plaintext third-party dashboards — end-to-end encrypted before leaving your terminal.",
+      "stats": [
+        { "label": "Language", "value": "Go (Golang)" },
+        { "label": "Security", "value": "Zero-Knowledge" },
+        { "label": "Surface", "value": "CLI · REST API" }
+      ],
+      "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/obscurenv", "external": true },
+      "posDesktop": { "x": 62, "y": 24 },
+      "posTablet": { "x": 80, "y": 21 },
+      "rot": -3.5
+    },
+    {
+      "id": "app-hiigeek",
+      "serial": "No. 04 / 12",
+      "category": "Production · Creative Hub",
+      "rarity": "standard",
+      "title": "HiiGeek (GIK UGM)",
+      "tagline": "Official Super Creative Hub app for Gelanggang Inovasi & Kreativitas Universitas Gadjah Mada.",
+      "story": "Shipped mobile experiences for venue reservations, campus events, tenant discovery, and Talent Development classes across UGM's flagship innovation space.",
+      "stats": [
+        { "label": "Organization", "value": "GIK UGM" },
+        { "label": "Category", "value": "Events & Venues" },
+        { "label": "Status", "value": "Shipped · Prod" }
+      ],
+      "link": { "label": "HiiGeek on Play Store", "href": "https://play.google.com/store/search?q=HiiGeek&c=apps", "external": true },
+      "posDesktop": { "x": 85, "y": 25 },
+      "posTablet": { "x": 20, "y": 41 },
+      "rot": 4.0
+    },
+    {
+      "id": "app-kosmo",
+      "serial": "No. 05 / 12",
+      "category": "Production · GovTech",
+      "rarity": "standard",
+      "title": "Kosmo",
+      "tagline": "Internal mobile workspace for Indonesia's Ministry of Communication & Digital (Kemkomdigi).",
+      "story": "Built and optimized core daily office workflows — attendance, leave approvals, digital document disposition, and live executive budget charts on mobile.",
+      "stats": [
+        { "label": "Domain", "value": "GovTech · ESS" },
+        { "label": "Partner", "value": "Gamatechno" },
+        { "label": "Status", "value": "Shipped · Prod" }
+      ],
+      "posDesktop": { "x": 14, "y": 53 },
+      "posTablet": { "x": 50, "y": 41 },
+      "rot": 3.6
+    },
+    {
+      "id": "app-gtr-click",
+      "serial": "No. 06 / 12",
+      "category": "Production · Enterprise",
+      "rarity": "standard",
+      "title": "GTR Click",
+      "tagline": "Employee Self-Service (ESS) mobile app streamlining attendance and HR workflows for GTR Indonesia.",
+      "story": "Delivered reliable mobile check-ins, leave requests, and internal administrative flows engineered for everyday employee use across diverse Android & iOS hardware.",
+      "stats": [
+        { "label": "Domain", "value": "Enterprise ESS" },
+        { "label": "Client", "value": "GTR Indonesia" },
+        { "label": "Status", "value": "Shipped · Prod" }
+      ],
+      "posDesktop": { "x": 37, "y": 51 },
+      "posTablet": { "x": 80, "y": 41 },
+      "rot": -4.0
+    },
+    {
+      "id": "app-tudu",
+      "serial": "No. 07 / 12",
+      "category": "Open Source · KMP",
+      "rarity": "standard",
+      "title": "Tudu Journal",
+      "tagline": "Cross-platform daily journal and task manager built with Kotlin & Compose Multiplatform.",
+      "story": "A calm, keyboard-and-touch friendly task journal sharing both business logic and Compose UI across Android, iOS, and Desktop from a single Kotlin Multiplatform codebase.",
+      "stats": [
+        { "label": "Stack", "value": "KMP · Compose MP" },
+        { "label": "Targets", "value": "Android · iOS · Desk" }
+      ],
+      "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/tudu-mobile", "external": true },
+      "posDesktop": { "x": 61, "y": 53 },
+      "posTablet": { "x": 20, "y": 61 },
+      "rot": 3.2
+    },
+    {
+      "id": "app-kbbi",
+      "serial": "No. 08 / 12",
+      "category": "Open Source · Language",
+      "rarity": "standard",
+      "title": "KBBI",
+      "tagline": "AI-assisted Indonesian dictionary with instant offline lookups, proverbs, and daily study cues.",
+      "story": "Crafted for fast, distraction-free Kamus Besar Bahasa Indonesia lookups — expanded with Kotlin Multiplatform Compose UI so Indonesian word discovery feels native on both Android and iOS.",
+      "stats": [
+        { "label": "Stack", "value": "Kotlin · KMP · AI" },
+        { "label": "Mode", "value": "Offline-First" }
+      ],
+      "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/kbbi", "external": true },
+      "posDesktop": { "x": 16, "y": 79 },
+      "posTablet": { "x": 50, "y": 61 },
+      "rot": -3.1
+    },
+    {
+      "id": "app-lerun",
+      "serial": "No. 09 / 12",
+      "category": "Open Source · Fitness",
+      "rarity": "standard",
+      "title": "Lerun",
+      "tagline": "Modern Android running and fitness tracker architected with Clean Multi-Module Kotlin & Compose.",
+      "story": "Merging a love for endurance sports with scalable mobile architecture — clean feature modules, live GPS tracking structure, and expressive Jetpack Compose UI.",
+      "stats": [
+        { "label": "Stack", "value": "Kotlin · Compose" },
+        { "label": "Structure", "value": "Multi-Module Clean" }
+      ],
+      "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/Lerun", "external": true },
+      "posDesktop": { "x": 39, "y": 78 },
+      "posTablet": { "x": 80, "y": 61 },
+      "rot": 4.4
+    },
+    {
+      "id": "app-newsapp",
+      "serial": "No. 10 / 12",
+      "category": "Open Source · Modular",
+      "rarity": "standard",
+      "title": "NewsApp",
+      "tagline": "Modular Android news reader showcasing Clean Architecture, MVVM, and Dagger Hilt DI.",
+      "story": "A reference-grade modular Android codebase demonstrating strict boundary separation, clean dependency injection, and smooth offline-resilient feed reading.",
+      "stats": [
+        { "label": "Stack", "value": "Kotlin · Hilt · MVVM" },
+        { "label": "Pattern", "value": "Clean Modular" }
+      ],
+      "link": { "label": "View on GitHub", "href": "https://github.com/arrazyfathan/NewsApp", "external": true },
+      "posDesktop": { "x": 62, "y": 79 },
+      "posTablet": { "x": 20, "y": 80 },
+      "rot": -3.7
+    },
+    {
+      "id": "app-moviequ",
+      "serial": "No. 11 / 12",
+      "category": "Open Source · Media",
+      "rarity": "standard",
+      "title": "MovieQu",
+      "tagline": "Android movie discovery and watchlist app crafted for smooth browsing and reactive state.",
+      "story": "Built to explore clean media caching, paginated discovery feeds, and crisp card transitions — part of the early builder journey that shaped my production Android craft.",
+      "stats": [
+        { "label": "Platform", "value": "Android · Kotlin" },
+        { "label": "Focus", "value": "Reactive UI & Feeds" }
+      ],
+      "link": { "label": "Browse GitHub Repos", "href": "https://github.com/arrazyfathan?tab=repositories", "external": true },
+      "posDesktop": { "x": 85, "y": 78 },
+      "posTablet": { "x": 50, "y": 80 },
+      "rot": 2.9
+    },
+    {
+      "id": "app-career-gold",
+      "serial": "Bonus",
+      "category": "Gold Foil · All-Time",
+      "rarity": "gold",
+      "rarityLabel": "GOLD FOIL · BUILDER",
+      "title": "4+ Years Shipping Mobile",
+      "tagline": "11+ production and open-source apps shipped across Android, iOS, Flutter, and Kotlin Multiplatform.",
+      "story": "From public transit and enterprise ESS to developer utilities and KMP side projects — focused on clean architecture, smooth motion, and apps people genuinely enjoy opening.",
+      "stats": [
+        { "label": "Experience", "value": "4+ Years" },
+        { "label": "Core Stack", "value": "Kotlin · Compose" },
+        { "label": "Cross-Platform", "value": "Flutter · KMP" },
+        { "label": "Base", "value": "Surakarta, ID" }
+      ],
+      "link": { "label": "Explore GitHub Profile", "href": "https://github.com/arrazyfathan", "external": true },
+      "posDesktop": { "x": 85, "y": 53 },
+      "posTablet": { "x": 80, "y": 80 },
+      "rot": -4.0
+    }
+  ]
+}
