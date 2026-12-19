@@ -24,7 +24,7 @@ import {
   APPS_MINI_ART,
   APPS_MINI_LAYOUT,
   APPS_PACK_LOGO_SVG,
-} from './apps-pack-art.js?v=7';
+} from './apps-pack-art.js?v=8';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');

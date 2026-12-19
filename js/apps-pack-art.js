@@ -18,27 +18,28 @@ function buildPureAppIcon({ iconHref, bg = '#FFFFFF', pad = 0, clipId }) {
   </svg>`;
 }
 
-/* Refined Editorial Studio Lockup for Apps & Products — disciplined Cobalt / Cream / Gold / Ink palette */
-export const APPS_PACK_LOGO_SVG = `<svg viewBox="0 0 430 245" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- Crisp Solid White Die-Cut Vinyl Contour -->
-  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="26" y="24" width="248" height="84" rx="28" stroke-width="32"/>
-    <circle cx="316" cy="64" r="38" stroke-width="30"/>
-    <rect x="22" y="102" width="384" height="92" rx="30" stroke-width="32"/>
-    <rect x="262" y="180" width="142" height="38" rx="19" stroke-width="26"/>
-  </g>
+/* Refined Editorial Studio Lockup for Apps & Products — symmetric die-cut white vinyl border */
+export const APPS_PACK_LOGO_SVG = `<svg viewBox="0 0 444 216" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="rotate(-2 222 108)">
+    <!-- Exact Symmetric Die-Cut White Vinyl Contour (mirrors exact text & circle geometry) -->
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">
+      <rect x="68" y="84" width="308" height="44" rx="18"/>
+      <text x="64" y="98" font-family="Gabarito,system-ui,sans-serif" font-size="90" font-weight="900" letter-spacing="-2" stroke-width="36">APPS</text>
+      <text x="70" y="104" font-family="Gabarito,system-ui,sans-serif" font-size="90" font-weight="900" letter-spacing="-2" stroke-width="36">APPS</text>
+      <circle cx="344" cy="68" r="35" stroke-width="36"/>
+      <circle cx="347" cy="71" r="36" stroke-width="36"/>
+      <text x="222" y="172" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2" stroke-width="36">PRODUCTS</text>
+      <text x="228" y="178" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2" stroke-width="36">PRODUCTS</text>
+    </g>
 
-  <!-- Subtle Blueprint Accent Bar Behind APPS -->
-  <g transform="rotate(-2 215 120)">
     <!-- Bold APPS Extruded Display Type -->
-    <text x="36" y="99" font-family="Gabarito,system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-2.5" fill="#17150F">APPS</text>
-    <text x="30" y="93" font-family="Gabarito,system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-2.5" fill="#FFD43B" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">APPS</text>
+    <text x="70" y="104" font-family="Gabarito,system-ui,sans-serif" font-size="90" font-weight="900" letter-spacing="-2" fill="#17150F">APPS</text>
+    <text x="64" y="98" font-family="Gabarito,system-ui,sans-serif" font-size="90" font-weight="900" letter-spacing="-2" fill="#FFD43B" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">APPS</text>
 
-    <!-- Tilted Minimalist & + App-Dock Emblem Circle -->
-    <g transform="translate(274 24) rotate(7)">
+    <!-- Symmetrically Aligned 2x2 App-Dock Emblem Circle -->
+    <g transform="translate(307 31)">
       <circle cx="40" cy="40" r="36" fill="#17150F"/>
       <circle cx="37" cy="37" r="35" fill="#1D4ED8" stroke="#17150F" stroke-width="5"/>
-      <!-- 2x2 Crisp App Grid Dots + Ampersand -->
       <rect x="19" y="19" width="14" height="14" rx="4" fill="#FFD43B" stroke="#17150F" stroke-width="2.5"/>
       <rect x="40" y="19" width="14" height="14" rx="4" fill="#FFFDF7" stroke="#17150F" stroke-width="2.5"/>
       <rect x="19" y="40" width="14" height="14" rx="4" fill="#FFFDF7" stroke="#17150F" stroke-width="2.5"/>
@@ -46,13 +47,8 @@ export const APPS_PACK_LOGO_SVG = `<svg viewBox="0 0 430 245" xmlns="http://www.
     </g>
 
     <!-- Chunky PRODUCTS Display Type with Hard Offset Ink Shadow -->
-    <text x="34" y="181" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2.2" fill="#17150F">PRODUCTS</text>
-    <text x="28" y="175" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2.2" fill="#FFFDF7" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">PRODUCTS</text>
-
-    <!-- Crisp Bottom-Right ALL-TIME Stamp Pill -->
-    <rect x="264" y="181" width="138" height="36" rx="18" fill="#17150F"/>
-    <rect x="261" y="178" width="138" height="36" rx="18" fill="#FFD43B" stroke="#17150F" stroke-width="4"/>
-    <text x="330" y="201" text-anchor="middle" font-family="Geist Mono,monospace" font-size="16.5" font-weight="800" letter-spacing="1" fill="#17150F">ALL-TIME</text>
+    <text x="228" y="178" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2" fill="#17150F">PRODUCTS</text>
+    <text x="222" y="172" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2" fill="#FFFDF7" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">PRODUCTS</text>
   </g>
 </svg>`;
 
@@ -271,15 +267,18 @@ export const APPS_MINI_ART = {
     </svg>`,
   },
   appsLogo: {
-    size: 152,
+    size: 156,
     word: true,
     front: APPS_PACK_LOGO_SVG,
-    back: `<svg viewBox="0 0 430 245" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g fill="#f3efe6" stroke="#f3efe6" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="26" y="24" width="248" height="84" rx="28" stroke-width="32"/>
-        <circle cx="316" cy="64" r="38" stroke-width="30"/>
-        <rect x="22" y="102" width="384" height="92" rx="30" stroke-width="32"/>
-        <rect x="262" y="180" width="142" height="38" rx="19" stroke-width="26"/>
+    back: `<svg viewBox="0 0 444 216" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="rotate(-2 222 108)" fill="#f3efe6" stroke="#f3efe6" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">
+        <rect x="68" y="84" width="308" height="44" rx="18"/>
+        <text x="64" y="98" font-family="Gabarito,system-ui,sans-serif" font-size="90" font-weight="900" letter-spacing="-2" stroke-width="36">APPS</text>
+        <text x="70" y="104" font-family="Gabarito,system-ui,sans-serif" font-size="90" font-weight="900" letter-spacing="-2" stroke-width="36">APPS</text>
+        <circle cx="344" cy="68" r="35" stroke-width="36"/>
+        <circle cx="347" cy="71" r="36" stroke-width="36"/>
+        <text x="222" y="172" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2" stroke-width="36">PRODUCTS</text>
+        <text x="228" y="178" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2" stroke-width="36">PRODUCTS</text>
       </g>
     </svg>`,
   },
