@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="kbbi-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3545AE"/>
+      <stop offset="55%" stop-color="#303E9F"/>
+      <stop offset="100%" stop-color="#28358C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich Cobalt Indigo Background -->
+  <rect width="240" height="240" fill="url(#kbbi-bg)"/>
+
+  <!-- Stacked Tilted Dictionary Pages Mark -->
+  <g>
+    <!-- Back Sheet (offset bottom-right) -->
+    <path
+      d="M119 72 L143 72 Q153 72 154 82 L157 110 Q158 122 146 121 L109 116 Q99 115 103 105 Z"
+      fill="#FFFFFF"
+    />
+    <!-- Front Sheet with crisp indigo cutout separation -->
+    <path
+      d="M105 71 L128 60 Q140 55 142 68 L145 96 Q146 108 134 108 L98 108 Q85 108 90 96 L97 79 Q99 73 105 71 Z"
+      fill="#FFFFFF"
+      stroke="#303E9F"
+      stroke-width="8.5"
+      stroke-linejoin="round"
+      paint-order="stroke fill"
+    />
+  </g>
+
+  <!-- Crisp Geometric Chunky "kbbi" Wordmark -->
+  <g fill="#FFFFFF">
+    <!-- k -->
+    <rect x="51" y="139" width="12.5" height="45"/>
+    <polygon points="62,163 75.5,151 89,151 73,166 90,184 75.5,184 62,169"/>
+
+    <!-- first b -->
+    <rect x="92" y="139" width="12.2" height="45"/>
+    <path fill-rule="evenodd" d="
+      M 103 151.5
+      L 111.5 151.5
+      C 122.5 151.5 129.5 158.2 129.5 168
+      C 129.5 177.8 122.5 184.5 111.5 184.5
+      L 103 184.5 Z
+      M 111 161.2
+      C 106.8 161.2 104 164.1 104 168
+      C 104 171.9 106.8 174.8 111 174.8
+      C 115.2 174.8 117.8 171.9 117.8 168
+      C 117.8 164.1 115.2 161.2 111 161.2 Z
+    "/>
+
+    <!-- second b -->
+    <rect x="134" y="139" width="12.2" height="45"/>
+    <path fill-rule="evenodd" d="
+      M 145 151.5
+      L 153.5 151.5
+      C 164.5 151.5 171.5 158.2 171.5 168
+      C 171.5 177.8 164.5 184.5 153.5 184.5
+      L 145 184.5 Z
+      M 153 161.2
+      C 148.8 161.2 146 164.1 146 168
+      C 146 171.9 148.8 174.8 153 174.8
+      C 157.2 174.8 159.8 171.9 159.8 168
+      C 159.8 164.1 157.2 161.2 153 161.2 Z
+    "/>
+
+    <!-- i -->
+    <rect x="176" y="139" width="12.5" height="9.2"/>
+    <rect x="176" y="152" width="12.5" height="32"/>
+  </g>
+</svg>

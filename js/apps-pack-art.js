@@ -71,7 +71,7 @@ export const APPS_STICKER_ART = {
   'app-obscurenv': {
     shape: 'square',
     accent: '#10B981',
-    front: buildPureAppIcon({ iconHref: '/assets/icons/projects/obscurenv.png', bg: '#FFFFFF', pad: 24, clipId: 'pure-obs' }),
+    front: buildPureAppIcon({ iconHref: '/assets/icons/projects/obscurenv.svg', bg: '#FFFFFF', pad: 24, clipId: 'pure-obs' }),
   },
   'app-hiigeek': {
     shape: 'square',
@@ -96,12 +96,12 @@ export const APPS_STICKER_ART = {
   'app-kbbi': {
     shape: 'square',
     accent: '#14B8A6',
-    front: buildPureAppIcon({ iconHref: '/assets/icons/projects/kbbi.png', bg: '#FFFFFF', pad: 0, clipId: 'pure-kbbi' }),
+    front: buildPureAppIcon({ iconHref: '/assets/icons/projects/kbbi.svg', bg: '#303E9F', pad: 0, clipId: 'pure-kbbi' }),
   },
   'app-lerun': {
     shape: 'square',
     accent: '#FB923C',
-    front: buildPureAppIcon({ iconHref: '/assets/icons/projects/lerun.png', bg: '#FFFFFF', pad: 0, clipId: 'pure-lerun' }),
+    front: buildPureAppIcon({ iconHref: '/assets/icons/projects/lerun.svg', bg: '#111111', pad: 0, clipId: 'pure-lerun' }),
   },
   'app-newsapp': {
     shape: 'square',
