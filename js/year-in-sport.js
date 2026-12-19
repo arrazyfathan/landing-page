@@ -67,6 +67,7 @@ const bpLogoSlotEl = document.getElementById('bp-logo-slot');
 const bpBurstSvgEl = document.getElementById('bp-burst-svg');
 const bpBurstCountEl = document.getElementById('bp-burst-count');
 const bpBandCopyEl = document.getElementById('bp-band-copy');
+const bpStickersEl = document.getElementById('bp-stickers');
 const packKickerEl = document.getElementById('pack-kicker');
 const packPillEl = document.getElementById('pack-pill');
 const packLogoSlotEl = document.getElementById('pack-logo-slot');
@@ -298,6 +299,55 @@ function showToast(msg) {
 /* ==========================================================================
    1. Dynamic Crisp SVG Cutting Mat & 32-Point Starburst
    ========================================================================== */
+const BACK_PACK_SLOTS = [
+  [26, 22, 33, -10],
+  [54, 24, 33, 5],
+  [76, 25, 34, 11],
+  [28, 46, 33, 8],
+  [52, 48, 34, -5],
+  [75, 48, 34, -9],
+  [30, 70, 33, -6],
+  [54, 72, 33, 6],
+  [74, 71, 34, 9],
+  [42, 36, 31, -3],
+  [65, 38, 32, 7],
+  [62, 60, 32, -8],
+];
+
+const BACK_PACK_MINI_SLOTS = [
+  [78, 16, 20, 12],
+  [78, 60, 22, -10],
+  [52, 82, 24, 4],
+];
+
+function renderBackPackStickers(other) {
+  if (!bpStickersEl || !other) return;
+  const artEntries = Object.values(other.art || {});
+  const htmlParts = [];
+
+  artEntries.slice(0, BACK_PACK_SLOTS.length).forEach((entry, i) => {
+    if (!entry || !entry.front) return;
+    const [u, v, wPct, rot] = BACK_PACK_SLOTS[i];
+    htmlParts.push(
+      `<span class="bp-stk" style="left:${u}%;top:${v}%;width:${wPct}%;--r:${rot}deg;">${entry.front}</span>`
+    );
+  });
+
+  const miniKeys = other.id === 'apps'
+    ? ['kotlin', 'flutter', 'shippedSeal']
+    : ['strava', 'kudos', 'coffeeSeal'];
+  miniKeys.forEach((key, i) => {
+    const mini = other.miniArt && other.miniArt[key];
+    if (!mini || !mini.front) return;
+    const [u, v, wPct, rot] = BACK_PACK_MINI_SLOTS[i];
+    htmlParts.push(
+      `<span class="bp-stk" style="left:${u}%;top:${v}%;width:${wPct}%;--r:${rot}deg;">${mini.front}</span>`
+    );
+  });
+
+  bpStickersEl.innerHTML = htmlParts.join('');
+}
+
 function getOtherPackId() {
   return activePackId === 'apps' ? 'cycling' : 'apps';
 }
@@ -327,6 +377,7 @@ function applyPackChrome() {
     if (bpLogoSlotEl && other.logoSvg) bpLogoSlotEl.innerHTML = other.logoSvg;
     if (bpBurstCountEl && other.pieceCount) bpBurstCountEl.textContent = other.pieceCount;
     if (bpBandCopyEl) bpBandCopyEl.textContent = other.band;
+    renderBackPackStickers(other);
   }
 
   const params = new URLSearchParams(window.location.search);
