@@ -40,7 +40,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="prefetch" href="/" />
   <link rel="prefetch" href="/cycling/" />
-  <link rel="stylesheet" href="/css/year-in-sport.css?v=18" />
+  <link rel="stylesheet" href="/css/year-in-sport.css?v=20" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -104,17 +104,37 @@
     <!-- Crisp Dynamic SVG Cutting Mat -->
     <svg id="mat" aria-hidden="true"></svg>
 
-    <!-- Lightweight Top-Center Pack Switcher Pill (visible in both sealed & opened states) -->
-    <nav class="pack-switcher" id="pack-switcher" role="tablist" aria-label="Choose collector sticker pack">
-      <button type="button" class="pack-sw-btn" role="tab" aria-selected="true" data-pack-id="apps">
-        <span class="pack-sw-dot pack-sw-dot--apps" aria-hidden="true"></span>
-        <span>01 &middot; Apps</span>
-      </button>
-      <button type="button" class="pack-sw-btn" role="tab" aria-selected="false" data-pack-id="cycling">
-        <span class="pack-sw-dot pack-sw-dot--cycling" aria-hidden="true"></span>
-        <span>02 &middot; Year in Sport</span>
-      </button>
-    </nav>
+    <!-- Physical Stacked Second Sticker Pack (peeks behind front pack while sealed; hangs cleanly at top-center while opened) -->
+    <button type="button" id="back-pack" class="back-pack" data-pack-theme="cycling" aria-label="Switch to Year in Sport 2026 sticker pack" title="Click to bring this pack to the front">
+      <span class="bp-head">
+        <span class="bp-card">
+          <span class="staple l" aria-hidden="true"></span>
+          <span class="staple r" aria-hidden="true"></span>
+          <span class="card-top">
+            <span class="kicker" id="bp-kicker">STRAVA &middot; AR RAZY</span>
+            <span class="no-pill" id="bp-pill">NO. 26</span>
+          </span>
+          <span class="card-mid">
+            <span class="pack-title" id="bp-logo-slot" aria-hidden="true"></span>
+            <span class="burst" aria-hidden="true">
+              <svg class="burst-svg" id="bp-burst-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <span class="burst-txt">
+                <strong id="bp-burst-count">12</strong>
+                <em>PCS</em>
+              </span>
+            </span>
+          </span>
+          <span class="band">
+            <span class="bars" aria-hidden="true"></span>
+            <span class="band-copy" id="bp-band-copy">3,554 km &middot; Solo Raya 2026</span>
+          </span>
+        </span>
+      </span>
+      <span class="bp-body" aria-hidden="true">
+        <span class="bp-seam"></span>
+        <span class="bp-seal"></span>
+      </span>
+    </button>
 
     <!-- Physical Sticker Pack Rig (pouch shadow + back + stickers inside + cellophane front + cardboard top) -->
     <div id="rig" class="sway">
@@ -148,7 +168,7 @@
                 <span class="staple r" aria-hidden="true"></span>
                 <div class="card-top">
                   <span class="kicker" id="pack-kicker">AR RAZY &middot; MOBILE</span>
-                  <span class="no-pill" id="pack-pill">NO. 01</span>
+                  <span class="no-pill" id="pack-pill">VOL. 01</span>
                 </div>
                 <div class="card-mid">
                   <h1 class="pack-title" id="pack-logo-slot" aria-label="Apps and Products by Ar Razy"></h1>
@@ -272,7 +292,7 @@
     </div>
 
     <!-- Bottom-Center Contextual Hint -->
-    <p class="hint packed-only" aria-live="polite">Pull the tab across to open it</p>
+    <p class="hint packed-only" aria-live="polite">Pull the tab to open &middot; or click the pack behind to swap</p>
     <p class="hint opened-only" aria-live="polite">Pick one up &middot; or drag to arrange</p>
 
     <!-- Bottom-Left Compact Progress & Tidy Controls -->
@@ -366,6 +386,6 @@
   <!-- Micro Toast -->
   <div id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="/js/year-in-sport.js?v=16"></script>
+  <script type="module" src="/js/year-in-sport.js?v=18"></script>
 </body>
 </html>

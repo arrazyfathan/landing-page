@@ -4925,15 +4925,21 @@ html[data-day="mat"] .yis-pack-print {
   opacity: 0.96;
 }
 
-/* Pack 01 Mini Variant: Studio Cobalt Blue Cardboard Header + Golden-Yellow 12 PCS Starburst */
+/* Pack 01 Mini Variant: Refined Deep Studio Cobalt + Sunburst Gold 11 PCS */
 .yis-mini-pouch--apps .yis-mini-pouch-head {
-  background: linear-gradient(160deg, #3B82F6 0%, #2563EB 54%, #1D4ED8 100%);
-  color: #FFFFFF;
+  background: linear-gradient(180deg, #2149D6 0%, #193BB8 22%, #132D91 100%);
+  color: #FFFDF7;
 }
 
 .yis-mini-pouch--apps .yis-mini-pouch-head::before {
-  background: radial-gradient(circle, #1E3A8A 0 30%, transparent 33%) 0 0 / 6px 6px;
-  opacity: 0.50;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0 26%, transparent 29%) 0 0 / 6px 6px;
+  opacity: 0.72;
+}
+
+.yis-mini-pouch--apps .yis-mini-pouch-pill {
+  background: #FFFDF7;
+  color: #17150F;
+  box-shadow: 0 0 0 1px #17150F, 0 1px 0 0 #17150F;
 }
 
 .yis-mini-pouch--apps .yis-mini-pouch-burst {
@@ -4991,15 +4997,16 @@ html[data-day="mat"] .yis-pack-print {
 
 .yis-mini-pouch-head {
   position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   padding: 13px 10px 0;
   border: 1.5px solid #17150F;
-  border-bottom: none;
-  border-radius: 12px 12px 0 0;
-  background: linear-gradient(160deg, #FFE175 0%, #FFD24C 54%, #F9C024 100%);
+  border-radius: 10px 10px 2px 2px;
+  background: linear-gradient(180deg, #FFD655 0%, #FFC629 18%);
   color: #17150F;
   overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.24);
 }
 
 .yis-mini-pouch-head::before {
@@ -5148,86 +5155,125 @@ html[data-day="mat"] .yis-mini-pouch-hang::before {
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
   margin: 0 -10px;
-  padding: 4px 10px;
+  padding: 4px 18px;
   background: #17150F;
-  color: rgba(251, 247, 238, 0.9);
+  color: rgba(251, 247, 238, 0.92);
   font-family: var(--mono);
-  font-size: 7.2px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 6.3px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
+
+/* Twin silver staples matching /packs/ */
+.yis-mini-pouch-band::before,
+.yis-mini-pouch-band::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 99px;
+  background: linear-gradient(180deg, #f3f3f3, #a8a8a8);
+  box-shadow: 0 0 0 0.6px rgba(23, 21, 15, 0.7);
+}
+
+.yis-mini-pouch-band::before { left: 5px; }
+.yis-mini-pouch-band::after { right: 5px; }
 
 .yis-mini-pouch-bars {
   display: inline-block;
-  width: 34px;
-  height: 9px;
+  width: 22px;
+  height: 8px;
   flex: 0 0 auto;
   background: repeating-linear-gradient(
     90deg,
-    #FBF7EE 0 1.5px,
-    transparent 1.5px 3px,
-    #FBF7EE 3px 5px,
-    transparent 5px 6.5px,
-    #FBF7EE 6.5px 7.5px,
-    transparent 7.5px 9.5px
+    #FBF7EE 0 1.2px,
+    transparent 1.2px 2.4px,
+    #FBF7EE 2.4px 4px,
+    transparent 4px 5.2px,
+    #FBF7EE 5.2px 6px,
+    transparent 6px 7.6px
   );
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
+/* Zero-gap protruding left TEAR -> tab rail (matches /packs/ exactly) */
 .yis-mini-pouch-tear {
   position: relative;
-  height: 22px;
-  border-left: 1.5px solid #17150F;
-  border-right: 1.5px solid #17150F;
-  background: #221E17;
-  display: flex;
-  align-items: center;
-  padding-left: 4px;
-}
-
-.yis-mini-pouch-tear::after {
-  content: '';
-  position: absolute;
-  left: 54px;
-  right: 8px;
-  top: 50%;
-  height: 1.5px;
-  transform: translateY(-50%);
-  background: repeating-linear-gradient(
-    to right,
-    rgba(251, 247, 238, 0.5) 0 4px,
-    transparent 4px 8px
-  );
+  height: 0;
+  z-index: 4;
 }
 
 .yis-mini-pouch-tab {
-  position: relative;
-  z-index: 2;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: #FC4C02;
+  position: absolute;
+  left: -14px;
+  top: 2px;
+  padding: 2.5px 6.5px;
+  border-radius: 99px 4px 4px 99px;
+  background: #FF4B2B;
   color: #FFFFFF;
   font-family: var(--mono);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  box-shadow: 0 0 0 1px #17150F, 0 2px 4px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
   transition: transform 320ms var(--ease-out);
 }
 
+/* Realistic glossy cellophane pouch tucked directly under the cardboard header */
 .yis-mini-pouch-body {
   position: relative;
-  height: 126px;
-  border: 1.5px solid #17150F;
-  border-top: none;
-  border-radius: 0 0 12px 12px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.16));
+  height: 136px;
+  margin: -2px 4px 0;
+  border-radius: 0 0 3px 3px;
+  background:
+    linear-gradient(106deg, transparent 18%, rgba(255, 255, 255, 0.28) 36%, rgba(255, 255, 255, 0.06) 46%, transparent 60%),
+    rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.48),
+    inset 6px 0 8px -6px rgba(255, 255, 255, 0.65),
+    inset -6px 0 8px -6px rgba(255, 255, 255, 0.50);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Cardboard contact shadow + glistening horizontal micro-perforation score line */
+.yis-mini-pouch-body::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16px;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.58) 0 3px, transparent 3px 6px) 0 7px / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.30) 0, rgba(0, 0, 0, 0.12) 4px, transparent 14px);
+}
+
+/* Vertical heat-seal bottom crimp matching /packs/ */
+.yis-mini-pouch-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  z-index: 4;
+  pointer-events: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0 1px, transparent 1px 3px),
+    rgba(255, 255, 255, 0.12);
 }
 
 .yis-peek-sticker {

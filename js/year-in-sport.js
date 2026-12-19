@@ -24,7 +24,7 @@ import {
   APPS_MINI_ART,
   APPS_MINI_LAYOUT,
   APPS_PACK_LOGO_SVG,
-} from './apps-pack-art.js?v=3';
+} from './apps-pack-art.js?v=5';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');
@@ -60,7 +60,13 @@ const scrimEl = document.getElementById('scrim');
 
 const homeLinkEl = document.getElementById('home');
 const homeLabelEl = document.getElementById('home-label');
-const packSwBtns = Array.from(document.querySelectorAll('.pack-sw-btn'));
+const backPackBtn = document.getElementById('back-pack');
+const bpKickerEl = document.getElementById('bp-kicker');
+const bpPillEl = document.getElementById('bp-pill');
+const bpLogoSlotEl = document.getElementById('bp-logo-slot');
+const bpBurstSvgEl = document.getElementById('bp-burst-svg');
+const bpBurstCountEl = document.getElementById('bp-burst-count');
+const bpBandCopyEl = document.getElementById('bp-band-copy');
 const packKickerEl = document.getElementById('pack-kicker');
 const packPillEl = document.getElementById('pack-pill');
 const packLogoSlotEl = document.getElementById('pack-logo-slot');
@@ -116,7 +122,7 @@ const YIS_MINI_LAYOUT = [
   { key: 'soloTag',    wide: [26, 66, 6],    narrow: [66, 49, 6] },
   { key: 'kudos',      wide: [51, 66, -10],  narrow: [35, 69, -10] },
   { key: 'climb',      wide: [74, 65, 8],    narrow: [66, 69, 8] },
-  { key: 'coffeeSeal', wide: [50, 15, -5],   narrow: [50, 14, -5] },
+  { key: 'coffeeSeal', wide: [50, 19, -5],   narrow: [50, 17, -5] },
   { key: 'strava',     wide: [73, 12, 11],   narrow: [76, 13, 11] },
   { key: 'yisLogo',    wide: [28, 12, -4],   narrow: [28, 13, -4] },
 ];
@@ -125,11 +131,12 @@ const PACK_REGISTRY = {
   apps: {
     id: 'apps',
     pageTitle: 'Apps & Products Pack — Ar Razy Fathan Rabbani',
+    srTitle: 'Apps and Products by Ar Razy',
     dataUrl: '/assets/packs/apps.json?v=3',
     posKey: 'arrazy-pack-apps-pos-v2',
     seenKey: 'arrazy-pack-apps-seen-v2',
     kicker: 'AR RAZY · MOBILE',
-    pill: 'NO. 01',
+    pill: 'VOL. 01',
     pieceCount: '11',
     band: 'Android · iOS · Flutter · KMP',
     rearNote: 'Built to ship.',
@@ -146,6 +153,7 @@ const PACK_REGISTRY = {
   cycling: {
     id: 'cycling',
     pageTitle: 'Year in Sport 2026 — Ar Razy Fathan Rabbani',
+    srTitle: 'Year in Sport 2026 by Ar Razy',
     dataUrl: '/assets/year-in-sport/data.json?v=3',
     posKey: 'arrazy-yis-pos-v3',
     seenKey: 'arrazy-yis-seen-v3',
@@ -290,10 +298,17 @@ function showToast(msg) {
 /* ==========================================================================
    1. Dynamic Crisp SVG Cutting Mat & 32-Point Starburst
    ========================================================================== */
+function getOtherPackId() {
+  return activePackId === 'apps' ? 'cycling' : 'apps';
+}
+
 function applyPackChrome() {
   const pack = getPack();
+  const other = PACK_REGISTRY[getOtherPackId()];
+
   stage.dataset.packTheme = pack.id;
   document.title = pack.pageTitle;
+  if (packLogoSlotEl && pack.srTitle) packLogoSlotEl.setAttribute('aria-label', pack.srTitle);
   if (packKickerEl) packKickerEl.textContent = pack.kicker;
   if (packPillEl) packPillEl.textContent = pack.pill;
   if (packLogoSlotEl && pack.logoSvg) packLogoSlotEl.innerHTML = pack.logoSvg;
@@ -301,9 +316,18 @@ function applyPackChrome() {
   if (packBandCopyEl) packBandCopyEl.textContent = pack.band;
   if (packRearNoteEl) packRearNoteEl.textContent = pack.rearNote;
   if (tagFootByEl) tagFootByEl.textContent = pack.footBy;
-  packSwBtns.forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.dataset.packId === pack.id));
-  });
+
+  // Sync the physical stacked second pack (#back-pack) to always display the OTHER pack!
+  if (backPackBtn && other) {
+    backPackBtn.dataset.packTheme = other.id;
+    backPackBtn.setAttribute('aria-label', `Switch to ${other.id === 'apps' ? 'Apps & Products' : 'Year in Sport 2026'} sticker pack`);
+    backPackBtn.title = `Switch to ${other.id === 'apps' ? 'Apps & Products' : 'Year in Sport 2026'}`;
+    if (bpKickerEl) bpKickerEl.textContent = other.kicker;
+    if (bpPillEl) bpPillEl.textContent = other.pill;
+    if (bpLogoSlotEl && other.logoSvg) bpLogoSlotEl.innerHTML = other.logoSvg;
+    if (bpBurstCountEl && other.pieceCount) bpBurstCountEl.textContent = other.pieceCount;
+    if (bpBandCopyEl) bpBandCopyEl.textContent = other.band;
+  }
 
   const params = new URLSearchParams(window.location.search);
   const from = params.get('from');
@@ -326,8 +350,6 @@ function applyPackChrome() {
 
 function drawStarburst() {
   applyPackChrome();
-  const svg = pkTop.querySelector('.burst-svg');
-  if (!svg) return;
   const pts = [];
   const spikes = 32;
   for (let i = 0; i < spikes * 2; i++) {
@@ -335,7 +357,10 @@ function drawStarburst() {
     const r = i % 2 === 0 ? 48 : 40;
     pts.push(`${(50 + Math.cos(a) * r).toFixed(1)},${(50 + Math.sin(a) * r).toFixed(1)}`);
   }
-  svg.innerHTML = `<polygon points="${pts.join(' ')}" fill="#ff4b2b" stroke="#17150f" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const markup = `<polygon points="${pts.join(' ')}" fill="#ff4b2b" stroke="#17150f" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const svg = pkTop.querySelector('.burst-svg');
+  if (svg) svg.innerHTML = markup;
+  if (bpBurstSvgEl) bpBurstSvgEl.innerHTML = markup;
 }
 
 function drawMat() {
@@ -774,6 +799,13 @@ function layout() {
   rig.style.setProperty('--ph', `${ph.toFixed(1)}px`);
   rig.style.setProperty('--hh', `${hh.toFixed(1)}px`);
   rig.style.setProperty('--ty0', `${ty0.toFixed(1)}px`);
+  if (backPackBtn) {
+    backPackBtn.style.setProperty('--pw', `${pw.toFixed(1)}px`);
+    backPackBtn.style.setProperty('--ph', `${ph.toFixed(1)}px`);
+    backPackBtn.style.setProperty('--hh', `${hh.toFixed(1)}px`);
+    backPackBtn.style.setProperty('--px', `${(W / 2).toFixed(1)}px`);
+    backPackBtn.style.setProperty('--py', `${(H * 0.48).toFixed(1)}px`);
+  }
   computeTearClip(state === 'opened' ? pw + 20 : state === 'tearing' ? pullState.m.x : -1);
 
   if (state === 'packed' || state === 'tearing') {
@@ -2445,14 +2477,25 @@ async function switchPack(nextPackId) {
         });
       });
     } else if (state === 'packed' && !prefersReducedMotion()) {
+      // Physical card-deck shuffle swap: front pack swings in from behind, previous pack tucks cleanly behind!
       rig.animate(
         [
-          { transform: 'scale(0.94) translateY(14px)', opacity: 0.7 },
-          { transform: 'scale(1.02) translateY(-4px)', opacity: 1, offset: 0.65 },
-          { transform: 'scale(1) translateY(0)', opacity: 1 },
+          { transform: 'translate(78px, 14px) rotate(10deg) scale(0.93)', opacity: 0.85 },
+          { transform: 'translate(-12px, -4px) rotate(-1.5deg) scale(1.02)', opacity: 1, offset: 0.6 },
+          { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: 1 },
         ],
-        { duration: 360, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
       );
+      if (backPackBtn) {
+        backPackBtn.animate(
+          [
+            { transform: 'translate(-18px, -6px) rotate(-5deg) scale(1.01)' },
+            { transform: 'translate(64px, 14px) rotate(9deg) scale(0.94)' },
+          ],
+          { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+      }
+      sfxSlap(0.92, 0.55);
     }
 
     trackEvent('yis-switch-pack', { pack: nextPackId });
@@ -2463,12 +2506,15 @@ async function switchPack(nextPackId) {
   }
 }
 
-packSwBtns.forEach((btn) => {
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    switchPack(btn.dataset.packId);
+if (backPackBtn) {
+  backPackBtn.addEventListener('pointerenter', () => {
+    if (!focusedEl) sfxCrinkle(2);
   });
-});
+  backPackBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    switchPack(getOtherPackId());
+  });
+}
 
 let matPopoverOpen = false;
 let matCloseTimer = null;

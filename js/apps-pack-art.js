@@ -18,79 +18,42 @@ function buildPureAppIcon({ iconHref, bg = '#FFFFFF', pad = 0, clipId }) {
   </svg>`;
 }
 
-/* Creative Indie App Studio Lockup: Retro OS Window + 4 Colorful Springboard Keycap Tiles + Overlapping Pointer Cursor */
-export const APPS_PACK_LOGO_SVG = `<svg viewBox="0 0 430 275" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+/* Refined Editorial Studio Lockup for Apps & Products — disciplined Cobalt / Cream / Gold / Ink palette */
+export const APPS_PACK_LOGO_SVG = `<svg viewBox="0 0 430 245" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <!-- Crisp Solid White Die-Cut Vinyl Contour -->
   <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="28" y="34" width="354" height="196" rx="28" stroke-width="34"/>
-    <rect x="274" y="16" width="122" height="44" rx="22" stroke-width="28"/>
-    <path d="M352 178 L364 248 L384 226 L408 242 L416 228 L392 212 L412 198 Z" stroke-width="26"/>
+    <rect x="26" y="24" width="248" height="84" rx="28" stroke-width="32"/>
+    <circle cx="316" cy="64" r="38" stroke-width="30"/>
+    <rect x="22" y="102" width="384" height="92" rx="30" stroke-width="32"/>
+    <rect x="262" y="180" width="142" height="38" rx="19" stroke-width="26"/>
   </g>
 
-  <!-- Retro Indie Software Window Frame -->
-  <g transform="rotate(-1.8 205 132)">
-    <!-- Hard Offset Ink Shadow -->
-    <rect x="34" y="42" width="350" height="192" rx="24" fill="#17150F"/>
-    <!-- Window Body -->
-    <rect x="28" y="34" width="350" height="192" rx="24" fill="#FFFDF7" stroke="#17150F" stroke-width="5.5"/>
-    <!-- Bright Golden Titlebar -->
-    <path d="M28 58 Q28 34 52 34 H354 Q378 34 378 58 V76 H28 Z" fill="#FFD43B" stroke="#17150F" stroke-width="5.5"/>
-    <!-- Window Traffic Lights -->
-    <circle cx="54" cy="55" r="7.5" fill="#FF5F56" stroke="#17150F" stroke-width="3"/>
-    <circle cx="77" cy="55" r="7.5" fill="#FFBD2E" stroke="#17150F" stroke-width="3"/>
-    <circle cx="100" cy="55" r="7.5" fill="#27C93F" stroke="#17150F" stroke-width="3"/>
-    <text x="122" y="60" font-family="Geist Mono,monospace" font-size="14" font-weight="800" letter-spacing="1.4" fill="#17150F">ARRAZY.APP</text>
+  <!-- Subtle Blueprint Accent Bar Behind APPS -->
+  <g transform="rotate(-2 215 120)">
+    <!-- Bold APPS Extruded Display Type -->
+    <text x="36" y="99" font-family="Gabarito,system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-2.5" fill="#17150F">APPS</text>
+    <text x="30" y="93" font-family="Gabarito,system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-2.5" fill="#FFD43B" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">APPS</text>
 
-    <!-- Subtle Dot Grid Inside Window -->
-    <g fill="#17150F" opacity="0.11">
-      <circle cx="52" cy="100" r="2"/><circle cx="80" cy="100" r="2"/><circle cx="108" cy="100" r="2"/><circle cx="136" cy="100" r="2"/><circle cx="164" cy="100" r="2"/><circle cx="192" cy="100" r="2"/><circle cx="220" cy="100" r="2"/><circle cx="248" cy="100" r="2"/><circle cx="276" cy="100" r="2"/><circle cx="304" cy="100" r="2"/><circle cx="332" cy="100" r="2"/><circle cx="356" cy="100" r="2"/>
-      <circle cx="52" cy="128" r="2"/><circle cx="356" cy="128" r="2"/>
-      <circle cx="52" cy="156" r="2"/><circle cx="356" cy="156" r="2"/>
-      <circle cx="52" cy="184" r="2"/><circle cx="356" cy="184" r="2"/>
+    <!-- Tilted Minimalist & + App-Dock Emblem Circle -->
+    <g transform="translate(274 24) rotate(7)">
+      <circle cx="40" cy="40" r="36" fill="#17150F"/>
+      <circle cx="37" cy="37" r="35" fill="#1D4ED8" stroke="#17150F" stroke-width="5"/>
+      <!-- 2x2 Crisp App Grid Dots + Ampersand -->
+      <rect x="19" y="19" width="14" height="14" rx="4" fill="#FFD43B" stroke="#17150F" stroke-width="2.5"/>
+      <rect x="40" y="19" width="14" height="14" rx="4" fill="#FFFDF7" stroke="#17150F" stroke-width="2.5"/>
+      <rect x="19" y="40" width="14" height="14" rx="4" fill="#FFFDF7" stroke="#17150F" stroke-width="2.5"/>
+      <circle cx="47" cy="47" r="7" fill="#3ED682" stroke="#17150F" stroke-width="2.5"/>
     </g>
 
-    <!-- 4 Tactile Staggered App-Icon Springboard Tiles Spelling A P P S -->
-    <g transform="translate(50 86) rotate(-5)">
-      <rect x="2" y="4" width="58" height="58" rx="15" fill="#17150F"/>
-      <rect width="58" height="58" rx="15" fill="#FC5200" stroke="#17150F" stroke-width="4.5"/>
-      <text x="29" y="42" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">A</text>
-    </g>
-    <g transform="translate(116 83) rotate(4)">
-      <rect x="2" y="4" width="58" height="58" rx="15" fill="#17150F"/>
-      <rect width="58" height="58" rx="15" fill="#2563EB" stroke="#17150F" stroke-width="4.5"/>
-      <text x="29" y="42" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">P</text>
-    </g>
-    <g transform="translate(182 87) rotate(-3)">
-      <rect x="2" y="4" width="58" height="58" rx="15" fill="#17150F"/>
-      <rect width="58" height="58" rx="15" fill="#10B981" stroke="#17150F" stroke-width="4.5"/>
-      <text x="29" y="42" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">P</text>
-    </g>
-    <g transform="translate(248 84) rotate(5)">
-      <rect x="2" y="4" width="58" height="58" rx="15" fill="#17150F"/>
-      <rect width="58" height="58" rx="15" fill="#8B5CF6" stroke="#17150F" stroke-width="4.5"/>
-      <text x="29" y="42" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">S</text>
-    </g>
-    <!-- Little & Ampersand Sticker Circle -->
-    <g transform="translate(314 96) rotate(-8)">
-      <circle cx="20" cy="20" r="20" fill="#FFD43B" stroke="#17150F" stroke-width="4"/>
-      <text x="20" y="28" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="24" font-weight="900" fill="#17150F">&amp;</text>
-    </g>
+    <!-- Chunky PRODUCTS Display Type with Hard Offset Ink Shadow -->
+    <text x="34" y="181" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2.2" fill="#17150F">PRODUCTS</text>
+    <text x="28" y="175" font-family="Gabarito,system-ui,sans-serif" font-size="82" font-weight="900" letter-spacing="-2.2" fill="#FFFDF7" stroke="#17150F" stroke-width="7.5" paint-order="stroke fill" stroke-linejoin="round">PRODUCTS</text>
 
-    <!-- Mint Highlighter Bar Behind Bold PRODUCTS -->
-    <rect x="46" y="176" width="298" height="28" rx="9" fill="#99F6E4"/>
-    <text x="196" y="203" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="56" font-weight="900" letter-spacing="-1.6" fill="#17150F">PRODUCTS</text>
+    <!-- Crisp Bottom-Right ALL-TIME Stamp Pill -->
+    <rect x="264" y="181" width="138" height="36" rx="18" fill="#17150F"/>
+    <rect x="261" y="178" width="138" height="36" rx="18" fill="#FFD43B" stroke="#17150F" stroke-width="4"/>
+    <text x="330" y="201" text-anchor="middle" font-family="Geist Mono,monospace" font-size="16.5" font-weight="800" letter-spacing="1" fill="#17150F">ALL-TIME</text>
   </g>
-
-  <!-- Tilted Top-Right SHIPPED! Ribbon Pill -->
-  <g transform="translate(274 16) rotate(6)">
-    <rect x="2" y="3" width="118" height="38" rx="19" fill="#17150F"/>
-    <rect width="118" height="38" rx="19" fill="#3ED682" stroke="#17150F" stroke-width="4"/>
-    <text x="59" y="25" text-anchor="middle" font-family="Geist Mono,monospace" font-size="16" font-weight="800" letter-spacing="0.8" fill="#17150F">SHIPPED!</text>
-  </g>
-
-  <!-- Playful Overlapping Vector Arrow Cursor Clicking Bottom-Right -->
-  <path d="M352 178 L364 248 L384 226 L408 242 L416 228 L392 212 L412 198 Z"
-    fill="#FFFFFF" stroke="#17150F" stroke-width="5" stroke-linejoin="round"/>
 </svg>`;
 
 /* 11 Pure App-Icon Vinyl Stickers — ZERO text labels, ZERO Rare/Bonus badges */
@@ -311,11 +274,12 @@ export const APPS_MINI_ART = {
     size: 152,
     word: true,
     front: APPS_PACK_LOGO_SVG,
-    back: `<svg viewBox="0 0 430 275" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    back: `<svg viewBox="0 0 430 245" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g fill="#f3efe6" stroke="#f3efe6" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="28" y="34" width="354" height="196" rx="28" stroke-width="34"/>
-        <rect x="274" y="16" width="122" height="44" rx="22" stroke-width="28"/>
-        <path d="M352 178 L364 248 L384 226 L408 242 L416 228 L392 212 L412 198 Z" stroke-width="26"/>
+        <rect x="26" y="24" width="248" height="84" rx="28" stroke-width="32"/>
+        <circle cx="316" cy="64" r="38" stroke-width="30"/>
+        <rect x="22" y="102" width="384" height="92" rx="30" stroke-width="32"/>
+        <rect x="262" y="180" width="142" height="38" rx="19" stroke-width="26"/>
       </g>
     </svg>`,
   },
@@ -328,7 +292,7 @@ export const APPS_MINI_LAYOUT = [
   { key: 'stackTag',    wide: [12, 74, 6],    narrow: [66, 49, 6] },
   { key: 'flutter',     wide: [37, 66, -10],  narrow: [35, 69, -10] },
   { key: 'android',     wide: [63, 66, 8],    narrow: [66, 69, 8] },
-  { key: 'shippedSeal', wide: [50, 15, -5],   narrow: [50, 14, -5] },
+  { key: 'shippedSeal', wide: [50, 19, -5],   narrow: [50, 17, -5] },
   { key: 'apple',       wide: [73, 12, 11],   narrow: [76, 13, 11] },
   { key: 'appsLogo',    wide: [28, 12, -4],   narrow: [28, 13, -4] },
 ];
