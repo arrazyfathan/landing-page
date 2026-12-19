@@ -292,7 +292,7 @@ export const APPS_MINI_LAYOUT = [
   { key: 'stackTag',    wide: [12, 74, 6],    narrow: [66, 49, 6] },
   { key: 'flutter',     wide: [37, 66, -10],  narrow: [35, 69, -10] },
   { key: 'android',     wide: [63, 66, 8],    narrow: [66, 69, 8] },
-  { key: 'shippedSeal', wide: [50, 19, -5],   narrow: [50, 17, -5] },
+  { key: 'shippedSeal', wide: [50, 15, -5],   narrow: [50, 14, -5] },
   { key: 'apple',       wide: [73, 12, 11],   narrow: [76, 13, 11] },
   { key: 'appsLogo',    wide: [28, 12, -4],   narrow: [28, 13, -4] },
 ];
