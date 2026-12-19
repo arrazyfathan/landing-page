@@ -24,7 +24,7 @@ import {
   APPS_MINI_ART,
   APPS_MINI_LAYOUT,
   APPS_PACK_LOGO_SVG,
-} from './apps-pack-art.js?v=5';
+} from './apps-pack-art.js?v=6';
 
 const root = document.documentElement;
 const stage = document.getElementById('stage');
@@ -123,7 +123,7 @@ const YIS_MINI_LAYOUT = [
   { key: 'soloTag',    wide: [26, 66, 6],    narrow: [66, 49, 6] },
   { key: 'kudos',      wide: [51, 66, -10],  narrow: [35, 69, -10] },
   { key: 'climb',      wide: [74, 65, 8],    narrow: [66, 69, 8] },
-  { key: 'coffeeSeal', wide: [50, 19, -5],   narrow: [50, 17, -5] },
+  { key: 'coffeeSeal', wide: [50, 15, -5],   narrow: [50, 14, -5] },
   { key: 'strava',     wide: [73, 12, 11],   narrow: [76, 13, 11] },
   { key: 'yisLogo',    wide: [28, 12, -4],   narrow: [28, 13, -4] },
 ];
@@ -1117,6 +1117,10 @@ function openPack({ auto = false } = {}) {
   state = 'opened';
   stage.classList.remove('packed', 'tearing');
   stage.classList.add('opened');
+  if (backPackBtn) {
+    backPackBtn.setAttribute('aria-hidden', 'true');
+    backPackBtn.tabIndex = -1;
+  }
   rig.classList.remove('sway', 'tracking');
   rig.style.setProperty('--rx', '0');
   rig.style.setProperty('--ry', '0');
@@ -1257,6 +1261,10 @@ function repack() {
   state = 'packed';
   stage.classList.remove('opened', 'bag-up', 'top-up');
   stage.classList.add('packed');
+  if (backPackBtn) {
+    backPackBtn.setAttribute('aria-hidden', 'false');
+    backPackBtn.tabIndex = 0;
+  }
   layout();
 
   [pkBack, pkFront, pkShadow].forEach((el) => {
@@ -2559,9 +2567,10 @@ async function switchPack(nextPackId) {
 
 if (backPackBtn) {
   backPackBtn.addEventListener('pointerenter', () => {
-    if (!focusedEl) sfxCrinkle(2);
+    if (state === 'packed' && !focusedEl) sfxCrinkle(2);
   });
   backPackBtn.addEventListener('click', (e) => {
+    if (state !== 'packed') return;
     e.stopPropagation();
     switchPack(getOtherPackId());
   });
