@@ -1,0 +1,12 @@
+{
+  "name": "landing-page",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "."
+  },
+  "observability": {
+    "enabled": true
+  },
+  "preview_urls": true,
+  "previews": {}
+}
