@@ -8,65 +8,65 @@
   },
   {
     "index": 2,
+    "label": "ORTOVOX - Get ready for SNOW",
+    "date": "Dec 2026",
+    "image": "/assets/trophies/dec-2026-ortovox-get-ready-for-snow.webp",
+    "shape": "diecut"
+  },
+  {
+    "index": 3,
+    "label": "I Feel Slovenia 200-Minute Challenge",
+    "date": "Dec 2026",
+    "image": "/assets/trophies/dec-2026-i-feel-slovenia-200-minute-challenge.webp",
+    "shape": "diecut"
+  },
+  {
+    "index": 4,
     "label": "Thorne x Strava Winter Strong Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-thorne-winter-strong-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 3,
+    "index": 5,
     "label": "Get Fueled by The Feed",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-get-fueled-by-the-feed.webp",
     "shape": "diecut"
   },
   {
-    "index": 4,
+    "index": 6,
     "label": "Audible Winter Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-audible-winter-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 5,
+    "index": 7,
     "label": "Apple Watch Heart Health Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-apple-watch-heart-health-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 6,
+    "index": 8,
     "label": "December Ride 200K Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-december-ride-200k-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 7,
+    "index": 9,
     "label": "December 400-minute x Runna Challenge",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-december-400-minute-x-runna-challenge.webp",
     "shape": "diecut"
   },
   {
-    "index": 8,
+    "index": 10,
     "label": "Wear your best life with Oura",
     "date": "Dec 2026",
     "image": "/assets/trophies/dec-2026-wear-your-best-life-with-oura.webp",
-    "shape": "diecut"
-  },
-  {
-    "index": 9,
-    "label": "Get Hydrated & Give Thanks with Nuun",
-    "date": "Dec 2026",
-    "image": "/assets/trophies/dec-2026-get-hydrated-give-thanks-with-nuun.webp",
-    "shape": "diecut"
-  },
-  {
-    "index": 10,
-    "label": "Baffin Real World Trails",
-    "date": "Dec 2026",
-    "image": "/assets/trophies/dec-2026-baffin-real-world-trails.webp",
     "shape": "diecut"
   }
 ]
