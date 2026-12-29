@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEFAULT_PORT=8765
+
+usage() {
+  cat <<'EOF'
+Usage:
+  ./dev [port]        Start local server (default: 8765)
+  ./dev open [port]   Start local server and open in browser
+  ./dev stop [port]   Stop server running on port (default: 8765)
+EOF
+}
+
+stop_port() {
+  local port="$1"
+  local pids
+  pids="$(lsof -ti :"$port" 2>/dev/null || true)"
+  if [[ -z "$pids" ]]; then
+    echo "No server running on port $port."
+    return 0
+  fi
+  echo "$pids" | xargs kill 2>/dev/null || true
+  sleep 0.2
+  pids="$(lsof -ti :"$port" 2>/dev/null || true)"
+  if [[ -n "$pids" ]]; then
+    echo "$pids" | xargs kill -9 2>/dev/null || true
+  fi
+  echo "Stopped server on port $port."
+}
+
+start_server() {
+  local port="$1"
+  local should_open="${2:-false}"
+
+  if lsof -ti :"$port" >/dev/null 2>&1; then
+    echo "Port $port is already in use. Run './dev stop $port' first or pass another port."
+    exit 1
+  fi
+
+  echo "Serving landing-page on http://127.0.0.1:$port"
+  echo "  Home:    http://127.0.0.1:$port/"
+  echo "  Cycling: http://127.0.0.1:$port/cycling/"
+  echo "  Packs:   http://127.0.0.1:$port/packs/"
+  echo "  Connect: http://127.0.0.1:$port/connect/"
+  echo "Press Ctrl+C to stop."
+
+  if [[ "$should_open" == "true" ]]; then
+    (sleep 0.4 && open "http://127.0.0.1:$port/") &
+  fi
+
+  exec python3 -m http.server "$port" --bind 127.0.0.1 --directory "$DIR"
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  -h|--help|help)
+    usage
+    ;;
+  stop)
+    stop_port "${2:-$DEFAULT_PORT}"
+    ;;
+  open)
+    start_server "${2:-$DEFAULT_PORT}" true
+    ;;
+  "")
+    start_server "$DEFAULT_PORT" false
+    ;;
+  *)
+    if [[ "$cmd" =~ ^[0-9]+$ ]]; then
+      start_server "$cmd" false
+    else
+      echo "Unknown command: $cmd"
+      usage
+      exit 1
+    fi
+    ;;
+esac

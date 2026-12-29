@@ -4,6 +4,7 @@
 .gitignore
 .assetsignore
 wrangler.jsonc
+dev
 README.md
 scripts/
 node_modules/
