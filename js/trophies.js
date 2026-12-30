@@ -368,7 +368,7 @@ export async function initTrophyCase({ onReveal } = {}) {
 
   try {
     const [trophiesRes, achievementsRes] = await Promise.all([
-      fetch('/assets/trophies/trophies.json?v=2026-12-29', { cache: 'no-cache' }),
+      fetch('/assets/trophies/trophies.json?v=2026-12-30', { cache: 'no-cache' }),
       fetch('/assets/trophies/achievements.json?v=2026-12-29', { cache: 'no-cache' }),
     ]);
 
